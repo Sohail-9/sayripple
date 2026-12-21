@@ -447,7 +447,7 @@ public enum BrainLaunch {
     }
 
     public static let notInstalledMessage =
-        "SayRipple could not find its brain. In the SayRipple folder, run: make app"
+        "SayRipple could not find its brain. In the SayRipple folder, run bash build-sayripple.sh"
 
     /// Turn the tail of the brain's log into one plain sentence. `bundled`:
     /// the brain shipped inside the app, so the fix is a fresh download, not
@@ -459,7 +459,7 @@ public enum BrainLaunch {
             return "SayRipple's built-in brain is damaged. Download SayRipple again and replace the app."
         }
         if t.contains("No module named") || t.contains("ModuleNotFoundError") {
-            return "The brain's Python setup is incomplete. In the SayRipple folder, run: make app"
+            return "The brain's Python setup is incomplete. In the SayRipple folder, run bash build-sayripple.sh"
         }
         if t.contains("already in use") || t.contains("Address already in use") || t.contains("Errno 48") {
             return "Port \(port) is taken by another program. Quit it, or change the brain URL in Settings."
@@ -468,7 +468,7 @@ public enum BrainLaunch {
             return "The folder ~/.drift is shared with other users. Run: chmod 700 ~/.drift"
         }
         if t.contains("requires a different Python") || t.contains("SyntaxError") {
-            return "The brain needs Python 3.11 or newer. Run: make app"
+            return "The brain needs Python 3.11 or newer. Run bash build-sayripple.sh"
         }
         let last = t.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.last { !$0.isEmpty }
         if let last, !last.isEmpty {
