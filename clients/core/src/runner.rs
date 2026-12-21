@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The command line both client binaries share.
 //!
 //! ```text

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A model that needs an API key says so up front, as the `missing_key` error."""
 
 import asyncio

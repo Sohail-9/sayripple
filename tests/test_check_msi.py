@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/ci/check_msi.py: the built MSI must ship its launchers, Start menu
 entry, PATH entry and setup pages, and the client must not need the Visual
 C++ runtime (public #1440, #1462). The tables here have the shape msiinfo and

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Refuse to continue an E2E run when the brain's newest frame shows more
 than the target app. Needs PYTHONPATH=src (Pillow).
 

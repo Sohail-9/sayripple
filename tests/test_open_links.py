@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Link commands use the normal gate. No browser, mail app or provider is run."""
 
 import asyncio

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """What SayRipple.app itself is missing, for `sayripple doctor`.
 
 `sayripple doctor` runs in a terminal, and macOS gives that terminal its own

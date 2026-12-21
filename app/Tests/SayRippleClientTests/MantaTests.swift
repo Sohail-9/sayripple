@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Testing
 import SwiftUI
 import SayRippleClient

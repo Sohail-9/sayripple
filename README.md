@@ -186,3 +186,4 @@ python3.13 -m venv .venv
 ## License
 
 See the [MIT license](LICENSE) and [third-party notices](NOTICE.md).
+<!-- SPDX-License-Identifier: MIT -->

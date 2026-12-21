@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Print the SHA-1 of a stable, self-signed code signing identity for local
 # builds, creating it on first use.
 #

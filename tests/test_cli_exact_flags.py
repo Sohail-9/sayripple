@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The CLI takes whole flag names only (public #63 follow-up): before,
 argparse read `--yes` as --yes-live and `--no-c` as --no-confirm, so a short
 typed command could turn a new agent's checks off."""

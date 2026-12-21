@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Python `re` patterns, read the way Python reads them, for fancy-regex.
 //!
 //! The brain's patterns are kept exactly as Python compiles them. The two

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """dexter-server wire format (protocol 106): msgpack maps over one WebSocket.
 
 Client to server: config, view, warmup, session_begin, instruction, obs,

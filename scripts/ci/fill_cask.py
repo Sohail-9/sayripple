@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Fill a Homebrew cask's `version` and `sha256` for a release. Stdlib only.
 
     python3 scripts/ci/fill_cask.py <cask.rb> <version> <sha256> <out.rb>

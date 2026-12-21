@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A microphone stays open after an utterance, even when recognition fails."""
 
 import asyncio

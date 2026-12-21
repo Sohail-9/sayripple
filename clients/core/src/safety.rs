@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Client-side safety: Esc twice stops everything, user input interrupts the
 //! agent, the session mode gates every command, and confirmations default to
 //! deny. Mirrors `KillSwitch` and `InputArbiter` in the Swift client.

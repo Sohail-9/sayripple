@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Text normalization on changed accessibility tables."""
 
 from types import SimpleNamespace

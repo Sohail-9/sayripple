@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Tools the CI gate runs (make ci), kept out of the brain's own venv.
 # Exact pins; scripts/ci/requirements-tools.txt is the hashed lock made from
 # this file with:

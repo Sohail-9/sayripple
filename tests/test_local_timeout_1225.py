@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1225: a model on this computer gets time to read a screenshot, and
 a timeout says what helps.
 

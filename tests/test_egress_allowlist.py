@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A caller picks a provider or decider only within what the user configured
 (public #957): MCP sayripple_run_task and the client's live.start."""
 

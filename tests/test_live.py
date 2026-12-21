@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live mode: offline tests (fake backend, local session, no network)."""
 
 import array

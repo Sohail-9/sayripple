@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Offline regressions for FixtureApp benchmark setup (no Mac, capture, or input)."""
 
 import asyncio

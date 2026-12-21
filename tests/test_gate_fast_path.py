@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 
 Only `press #N` on, and `type #N` of one plain line into, a named, ordinary

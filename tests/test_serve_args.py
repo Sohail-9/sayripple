@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A listening address the user typed wrong is reported, not a traceback.
 
 `serve --port -1` and `--port 99999` reached bind() as an OverflowError, and a

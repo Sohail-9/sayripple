@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Portable steps from an acknowledged task. Never serialize a raw command or AX value."""
 
 from __future__ import annotations

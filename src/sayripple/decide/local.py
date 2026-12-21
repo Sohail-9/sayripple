@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Offline heuristic decider. No network, instant, deliberately conservative.
 
 Used as the fallback when no decider key is configured and inside the safety

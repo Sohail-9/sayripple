@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Word forms in the offline risk check and the gate's name floor.
 
 The offline check (decide/local.py, used by the gate when the decider fails

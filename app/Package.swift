@@ -1,4 +1,5 @@
 // swift-tools-version: 6.0
+// SPDX-License-Identifier: MIT
 // SayRipple macOS client. Builds with Command Line Tools only (no Xcode):
 //   swift build && swift test
 import Foundation

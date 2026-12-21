@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The MSI tool cache must respect the WiX version selected for this build."""
 
 import shutil

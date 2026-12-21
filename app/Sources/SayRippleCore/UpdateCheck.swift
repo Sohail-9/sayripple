@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Built-in updates, the app's half of the check (design: src/sayripple/update.py). The

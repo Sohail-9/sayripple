@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Every MCP tool answers a bad argument with an error, and names what to fix.
 
 A caller of `sayripple_act` or `sayripple_point` is another agent, not a person

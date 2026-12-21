@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CLI voice never listens in silence.
 
 `run --voice` used to start the microphone with no speech-to-text key: every

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1250: every hosted service the brain sends to is disclosed.
 
 A brain started by hand, with a hosted planner and an OpenAI key in its

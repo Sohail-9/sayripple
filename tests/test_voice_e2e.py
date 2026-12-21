@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Voice end to end through the brain session, the app's own wire.
 
 The requests are the `say` WAVs in tests/fixtures/voice (scripts/make_voice_fixtures.py),

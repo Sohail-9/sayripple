@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Safety: allow/deny rules, decider risk scores, confirmations, kill switch."""
 
 from .gate import SafetyGate, Verdict, terminal_confirm

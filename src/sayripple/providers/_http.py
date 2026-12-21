@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Small shared HTTP helpers for adapters (httpx only, no vendor SDKs)."""
 
 from __future__ import annotations

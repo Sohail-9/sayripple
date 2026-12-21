@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Instant commands: matched before any model call, run through the safety
 gate and the session's mode. No TCP, no model, no key, no real input."""
 

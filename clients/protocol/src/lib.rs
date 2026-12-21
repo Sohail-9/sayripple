@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Client <-> brain wire contract, v1, shared by the Rust clients and the
 //! Rust brain. The source of truth is `protocol/sayripple-protocol.v1.json`;
 //! `clients/core/tests/spec.rs` checks the client side of this file against

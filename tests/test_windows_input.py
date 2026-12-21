@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows SendInput backend: pure translations tested with a fake dispatcher.
 
 Nothing here calls SendInput: tests stay offline and inject no real input.

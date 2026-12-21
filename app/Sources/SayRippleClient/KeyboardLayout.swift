@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Carbon
 import Foundation
 import SayRippleCore

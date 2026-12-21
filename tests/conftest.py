@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared test setup.
 
 Windows: the brain's tests below do not pass on Windows yet. Each one is

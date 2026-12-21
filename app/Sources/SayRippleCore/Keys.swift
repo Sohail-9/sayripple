@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Key names -> macOS virtual key codes (ANSI layout) and modifier flags.

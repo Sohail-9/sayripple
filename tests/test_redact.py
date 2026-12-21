@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Provider failures that echo a credential never show it.
 
 Every key here is synthetic. Bodies mimic gateways that echo the request back:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import json
 from contextlib import contextmanager
 from unittest import IsolatedAsyncioTestCase

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// The first-run flow as a pure state machine, so its gates are tested.

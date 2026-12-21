@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Vercel AI Gateway provider, live model catalogs and Ollama thinking off.
 
 Every network peer here is a fake HTTP server on 127.0.0.1; any other

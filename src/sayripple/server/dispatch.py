@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Per-run bridge from the streaming planner to an acknowledging client."""
 
 import base64

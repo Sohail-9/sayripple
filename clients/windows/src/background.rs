@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Background mode for raw lines (click X Y, type, press): window messages
 //! posted to the bound target only, pure. The user's pointer never moves and
 //! nothing goes to the foreground app: each message is posted to a window

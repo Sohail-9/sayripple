@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// The capture setting. `screen` (the default) streams the whole display the

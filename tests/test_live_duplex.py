@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live default, same-company fallback, and the full-duplex Live Interactions
 backend (gemini-live-duplex-1), offline: a fake WebSocket stands in for Google."""
 

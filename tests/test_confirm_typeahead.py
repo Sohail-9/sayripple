@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Issue #328: a terminal confirmation never reads keys that were waiting
 before it opened. A `y` and Return typed into the terminal earlier (the agent
 typing while the terminal was in front, or the user typing ahead) must not

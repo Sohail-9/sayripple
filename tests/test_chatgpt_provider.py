@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`chatgpt:` provider: the user's own Codex CLI in app-server mode.
 
 Never runs the real Codex CLI or a model. Unit tests use an in-memory

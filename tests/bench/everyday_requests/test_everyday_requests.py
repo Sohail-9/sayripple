@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Everyday spoken requests, first try, with a stub model (docs/bench-everyday.md).
 
 Each request is spoken the way the app sends an on-device transcript

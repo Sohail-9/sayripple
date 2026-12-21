@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Choose the OS input backend: dry-run records events, live posts them."""
 
 from __future__ import annotations

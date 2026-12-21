@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pointer lane (Dexter): wire format, gesture mapping, a fake dexter-server
 over a unix socket, the frame guard and the session wiring. No TCP, no model."""
 

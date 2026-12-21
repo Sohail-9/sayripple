@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The ten everyday requests and what a correct first try looks like.
 
 Sources, kept apart on purpose:

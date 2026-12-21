@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pointer lanes: a fast model that does the mouse work for one instruction.
 
 The planner (any provider) writes `point "Click the Search button"`. The brain

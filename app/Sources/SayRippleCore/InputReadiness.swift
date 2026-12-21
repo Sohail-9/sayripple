@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// What stops a typed or spoken request before SayRipple can act on it,

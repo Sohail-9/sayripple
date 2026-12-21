@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Rust line parser's parity fixture still says what this Python parser does.
 
 clients/brain/lines/tests/fixtures/lines_cases.json holds the Python

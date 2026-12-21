@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build side-by-side images: design mock (left) vs real SayRipple capture (right).
 
     PYTHON_WITH_PILLOW app/scripts/compare_ui.py MOCK_DIR SHOTS_DIR OUT_DIR

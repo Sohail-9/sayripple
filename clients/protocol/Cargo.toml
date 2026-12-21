@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-protocol"
 description = "SayRipple client <-> brain wire contract, v1: event names, envelope and payload types for the Rust clients and the Rust brain"

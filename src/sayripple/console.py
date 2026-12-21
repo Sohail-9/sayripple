@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """How wide text is on a terminal.
 
 `len()` counts code points; a terminal counts columns. A CJK character or an

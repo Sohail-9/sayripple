@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The core's `Accessibility` over AT-SPI: read the bound target's tree, and
 //! act on its elements without the pointer (Action, Component.GrabFocus,
 //! EditableText). Generic over the D-Bus seam so it is tested on any OS.

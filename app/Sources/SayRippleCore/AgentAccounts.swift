@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// "Signed in on this Mac": which agent CLIs are installed and signed in,

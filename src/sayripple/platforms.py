@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The client's OS, from `platform` in session.create: macos, windows, linux.
 
 It decides which keyboard the planner writes for (ctrl shortcuts on Windows

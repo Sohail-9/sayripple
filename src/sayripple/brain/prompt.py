@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Planner prompt and per-turn context."""
 
 from __future__ import annotations

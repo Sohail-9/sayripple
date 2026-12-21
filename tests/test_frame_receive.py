@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """An identical screen heartbeat is a fresh observation of the same pixels."""
 
 import asyncio

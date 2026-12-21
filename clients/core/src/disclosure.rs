@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Which hosted services the brain sends the screen, text or audio to, read
 //! from its `session.created` (provider, decider, stt), so the client says it
 //! at the start of every run, as the Mac app's disclosure does. A brain can

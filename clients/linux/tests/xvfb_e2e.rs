@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The real Linux backends against Xvfb, at-spi2-core and two GTK fixture
 //! windows (one the target, one another app stacked over it). Run by
 //! `clients/linux/scripts/e2e.sh`, which starts all of that on a Linux

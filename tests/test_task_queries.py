@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Task reads should skip unrelated history."""
 
 from contextlib import closing

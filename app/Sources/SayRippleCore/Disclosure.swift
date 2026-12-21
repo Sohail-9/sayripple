@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// What SayRipple tells people about the data it sends, and to whom. Pure, so

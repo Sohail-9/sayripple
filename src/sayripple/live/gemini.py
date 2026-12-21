@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Gemini Live backend for the always-on session (default: gemini-live-1).
 
 Audio and video go in through `realtimeInput`, function calls come back as

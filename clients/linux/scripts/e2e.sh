@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Linux end-to-end test of the real backends: Xvfb, a private session bus,
 # at-spi2-core and two GTK fixture windows (the target, and another app
 # stacked over it). Runs on Linux only (CI: ubuntu-latest). Nothing on a

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """sayripple run | doctor | replay | bench | serve | mcp | update"""
 
 from __future__ import annotations

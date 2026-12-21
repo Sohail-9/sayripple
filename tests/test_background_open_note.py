@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Background `open` tells the model the app stays behind (public benchmark:
 "switch to safari" repeated for 23 s).
 

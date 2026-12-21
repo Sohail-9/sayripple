@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Gemini Live Interactions backend: full-duplex voice (gemini-live-duplex-1).
 
 `gemini-live-duplex-1` listens while it talks: it takes the user's voice and

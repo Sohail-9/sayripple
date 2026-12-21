@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Early transcription: start speech-to-text in the pause at the end of a
 request, before the recording ends.
 

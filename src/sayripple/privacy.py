@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Frame privacy guard for tests and benchmarks against one target app.
 
 In Private mode (`--target-app NAME --capture app`), the client must send only that app's windows at their

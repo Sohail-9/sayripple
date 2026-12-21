@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1220: a planner on this computer keeps every job on this computer.
 
 With Ollama (or another loopback server) as the planner, an OpenAI key that

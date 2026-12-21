@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Monotonic session clock and the six per-action clocks.
 
 The six clocks for one action (all milliseconds):

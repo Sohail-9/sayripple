@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Per-app notes: short instructions the user wants followed in one app only.
 
 "In Mail, sign emails with 'Best, Sam'" reaches the model only while Mail is

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// "Copy a report": what a person can paste into an issue so a "does not

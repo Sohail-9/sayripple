@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`sayripple doctor` reports SayRipple.app's own permissions, not only the terminal's.
 
 X, 16 Dec: an AI agent installed SayRipple and then it "does not take input".

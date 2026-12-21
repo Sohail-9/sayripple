@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Audio: sources (WAV, mic), energy VAD, pluggable STT, voice pipeline."""
 
 from .sources import mic_chunks, read_wav, wav_chunks, write_wav

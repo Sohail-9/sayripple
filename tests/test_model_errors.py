@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A failed model call reaches the user with its real cause (#96): the
 brain names the model, the adapter keeps the server's reason, and nothing
 on the way shows a key or a full URL. Every key here is synthetic."""

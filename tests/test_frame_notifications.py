@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Frame delivery from both the server loop and the CLI capture thread."""
 
 import asyncio

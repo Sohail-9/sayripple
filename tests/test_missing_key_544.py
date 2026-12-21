@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """#544: a model with no key fails every request. The app and doctor must say so plainly.
 
 Typed and spoken requests get error `missing_key` with "No key for <provider>." in the

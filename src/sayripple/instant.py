@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Instant commands: a small English grammar matched before any model call.
 
     open <app or folder>       -> open "<name>"

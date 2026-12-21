@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// The brain's stderr goes to ~/Library/Logs/Drift/brain.log. Each start

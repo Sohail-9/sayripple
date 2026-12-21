@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Frames of a portal ScreenCast stream from PipeWire (Linux, `pipewire`
 //! feature). The PipeWire loop runs on its own thread and keeps the newest
 //! frame; capture takes a copy when it needs one.

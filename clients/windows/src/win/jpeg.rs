@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! JPEG encoding with the Windows Imaging Component: part of Windows, so no
 //! third-party encoder ships in the client.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build helper for SayRipple.dmg: the bundled brain, its signature, the notary plan.
 
 Called by scripts/build_dmg.sh; each step is a subcommand so it can be run

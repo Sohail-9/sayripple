@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Key names to Windows virtual-key codes, and planned events to SendInput
 //! records. Pure: no Win32 calls, so it is tested on any OS.
 //!

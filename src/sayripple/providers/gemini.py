@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Google Gemini `streamGenerateContent` (SSE) over httpx."""
 
 from __future__ import annotations

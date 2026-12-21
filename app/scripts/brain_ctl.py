@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Talk to a running brain's owner-only control socket (stdlib only).
 
     python3 app/scripts/brain_ctl.py act 'click 1036 653' 'type "Jev"'

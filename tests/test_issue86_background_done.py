@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Issue #86: Background mode never plans global shortcuts, and in Drive mode
 `done` after `open "App"` is checked against the frontmost app. (The prompt
 side, open "Name" for the macOS app client, is in test_background_recovery.)"""

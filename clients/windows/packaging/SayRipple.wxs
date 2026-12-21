@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   SayRipple for Windows: the client binary and the bundled brain (python.org's
   signed embeddable CPython with the brain and its pinned dependencies). WiX

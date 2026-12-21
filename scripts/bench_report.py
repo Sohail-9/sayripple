@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Render BENCHMARKS.md from the raw benchmark runs in benchmarks/.
 
     make bench-report                        # = .venv/bin/python scripts/bench_report.py

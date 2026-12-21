@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! SayRipple's command lines in Rust (Rust brain phase 2a).
 //!
 //! The line grammar the planner writes (`click 10 20`, `type "hi"`,

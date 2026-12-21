@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One retry for a model blip, only before any line of the turn ran.
 
 A single 429, 5xx, timeout or dropped stream used to end the task with "That

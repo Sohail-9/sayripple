@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Word forms in the offline decider's risk check (issue #193).
 
 The safety gate falls back to `risk_level` when the remote decider fails, so

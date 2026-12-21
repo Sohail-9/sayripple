@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A small simulated Mac for the everyday-requests bench.
 
 It stands where the SayRipple app's client would: it takes the brain's

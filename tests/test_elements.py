@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Accessibility-first executor: element tables, element commands, safety.
 
 No TCP, no model calls, no OS input: the server runs on a unix socket (loopback

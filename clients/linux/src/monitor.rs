@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The user's input, watched without consuming it, for the core runner's
 //! `RunHooks.user_events`.
 //!

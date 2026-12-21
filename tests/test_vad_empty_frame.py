@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from sayripple.audio.vad import EnergyVAD
 
 

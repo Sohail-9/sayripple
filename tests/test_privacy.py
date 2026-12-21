@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from io import BytesIO
 
 import pytest

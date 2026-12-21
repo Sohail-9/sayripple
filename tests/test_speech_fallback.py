@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Push to talk always has a path that works.
 
 The brain's order: the configured speech-to-text, then a speech model

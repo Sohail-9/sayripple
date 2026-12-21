@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """macOS lock, log out, Force Quit and power chords: loginwindow handles them
 even when the keys are posted to one process, so Private Drive and Background
 refuse them with the rest of their turn, like the other system shortcuts."""

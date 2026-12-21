@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Bad frame counts should stop before capture or a planner turn."""
 
 import sys

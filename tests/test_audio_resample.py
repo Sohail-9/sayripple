@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Sample-for-sample checks for the integer and half-sample resampling paths."""
 
 import array

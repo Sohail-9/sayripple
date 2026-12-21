@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Approved keyboard lines go to the target app, not the terminal (issue #236).
 
 The CLI posts keys to whichever app has focus. To answer a terminal

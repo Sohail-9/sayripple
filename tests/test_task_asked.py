@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """#94: a run that ends by asking the user is not reported as a failure."""
 
 import asyncio

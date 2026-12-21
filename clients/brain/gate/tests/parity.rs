@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Differential test: the Rust gate rules against the Python gate's verdicts.
 //!
 //! `tests/fixtures/gate_cases.json` is written by

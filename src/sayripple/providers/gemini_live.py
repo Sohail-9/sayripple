@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Google Gemini Live API provider (bidirectional WebSocket).
 
 Streams raw 16 kHz mono PCM16LE mic audio chunks and change-gated JPEG screen

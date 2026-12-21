@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """On-device speech-to-text: catalog and install, offline."""
 
 import ast

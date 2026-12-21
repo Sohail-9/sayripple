@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Bring the target app back to the front before keyboard input (issue #236).
 
 The CLI posts keys to whichever app has focus. To answer a terminal

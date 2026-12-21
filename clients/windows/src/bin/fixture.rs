@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! FixtureApp for Windows: the end-to-end test's target. A borderless window
 //! (no title bar, so its accessibility tree holds only these controls) with
 //! a Name field, a Password field holding a known secret, and a button.

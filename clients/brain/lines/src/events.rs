@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! A command as the OS input events live mode would post. Port of
 //! `sayripple/act/events.py` (pure: dry runs and tests see exactly what
 //! live mode posts); `tests/parity.rs` checks every plan the suite made.

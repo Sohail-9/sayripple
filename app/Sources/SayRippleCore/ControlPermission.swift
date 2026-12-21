@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// The macOS permission that lets SayRipple press and type in other apps.

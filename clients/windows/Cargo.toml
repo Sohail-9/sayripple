@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-windows"
 description = "SayRipple client for Windows"

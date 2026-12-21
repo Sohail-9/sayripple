@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The OS seams. Each client implements these for its platform; `fakes`
 //! implements them for tests on any OS.
 

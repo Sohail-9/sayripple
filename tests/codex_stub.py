@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A stand-in for the Codex CLI, for tests only. No model, no network.
 
 Speaks the parts of the CLI SayRipple uses: `features list`, `login status`,

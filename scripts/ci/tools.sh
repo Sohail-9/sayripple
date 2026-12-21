@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Install the pinned tools the CI gate (make ci) runs, into .tools/ in this
 # checkout. Nothing global, nothing unpinned:
 #   .tools/venv  ruff, mypy, pip-audit, zizmor from scripts/ci/requirements-tools.txt

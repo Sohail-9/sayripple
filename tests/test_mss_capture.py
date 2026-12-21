@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exercise the MSS decoder with generated pixels and no desktop access."""
 
 from contextlib import nullcontext

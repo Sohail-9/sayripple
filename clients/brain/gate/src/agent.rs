@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Typed commands that start another SayRipple agent (public #63, #298) and
 //! backslash-newline continuations (#322). Port of `join_continuations`,
 //! `at_command_position` and `starts_sayripple_agent` in

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A reply the model server cannot read is planned once more (public #1060).
 
 Ollama runs its Qwen tool-call parser over every reply, even when SayRipple

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Prove a SayRipple.dmg works on this Mac without any outside Python:
 # mount it read-only, run the app's own self-test from the mounted volume with
 # a PATH that has no Homebrew, pyenv, uv or system Python, and check that the

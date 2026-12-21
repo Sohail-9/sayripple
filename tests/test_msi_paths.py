@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exercise the MSI staging step without a toolchain or downloads."""
 
 import os

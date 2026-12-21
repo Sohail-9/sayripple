@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Hard deny rules on typed text: dangerous shell text (all platforms) and
 //! Windows shell commands (a Windows client). Port of
 //! `normalize_for_deny`, `DENY_TEXT`, `WINDOWS_DENY_TEXT`,

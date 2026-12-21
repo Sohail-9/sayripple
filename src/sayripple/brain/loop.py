@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The planner loop.
 
 Per turn: take the newest frame, build context, stream the model, parse each

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! UI Automation on the bound target only: ElementFromHandleBuildCache on each
 //! of the target's top-level windows with one cache request (control view,
 //! subtree), then `uia::to_ax`. Field values are read afterwards for plain

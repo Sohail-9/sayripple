@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The pooled httpx client must not cross event loops.
 
 `_http.client()` pools one AsyncClient per base URL for the whole process.

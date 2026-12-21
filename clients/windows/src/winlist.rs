@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Top-level windows and process identity, pure: the real backend reads the
 //! raw values with EnumWindows, GetWindowThreadProcessId, IsWindowVisible,
 //! IsIconic, DwmGetWindowAttribute (DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS),

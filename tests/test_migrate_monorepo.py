@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The monorepo migration (scripts/migrate_monorepo.py) still fits the tree:
 every move has its source and a free destination, and every path edit finds
 its file and its text. A failure here means a change touched a path the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SafetyGate when the decider answers with nothing usable.
 
 Ported from public #245 (by 751836594): an empty answer list raised

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Build dist/SayRipple.dmg: SayRipple.app with its brain inside, for a Mac with
 # no Command Line Tools, no Python and no clone (macOS 14+, Apple silicon).
 #

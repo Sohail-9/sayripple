@@ -297,3 +297,4 @@ A steady sound well below the speech, held for a while, now ends the request.
 - `scroll+fan` endpoint p50: none before, 820 ms now.
 - `scroll+fan` no end: 30/30 before, 0/30 now.
 - `trailing` cut off early: 0/30 before, 0/30 now.
+<!-- SPDX-License-Identifier: MIT -->

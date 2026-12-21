@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Anthropic Messages API (streaming SSE) over httpx."""
 
 from __future__ import annotations

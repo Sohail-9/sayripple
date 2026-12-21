@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One agent acts on this computer at a time.
 
 A run that moves the pointer or types (CLI `run --live`, and any app or

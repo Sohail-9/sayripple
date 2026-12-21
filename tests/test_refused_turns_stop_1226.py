@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1226 (reported by @PrathameshKulkarni2k4): on Windows, Background
 mode bound to Notepad planned its steps, then stopped with "max_turns:
 Stopped after 6 turns without finishing", raising max_turns changed nothing,

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A line inside a `point` instruction that the user declines, or that
 fails, stops the CLI run: the lines after the point never run.
 

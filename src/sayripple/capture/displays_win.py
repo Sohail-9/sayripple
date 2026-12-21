@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Display enumeration and cursor position via Win32 (ctypes).
 
 Coordinates are physical virtual-screen pixels with the origin at the primary

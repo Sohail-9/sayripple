@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import AVFoundation
 import Testing
 @testable import SayRippleClient

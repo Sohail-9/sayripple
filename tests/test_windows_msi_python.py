@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Windows MSI bundles the python.org embeddable Python, signed by the PSF.
 
 Public #810: on Windows 11 with Smart App Control (only signed or reputable

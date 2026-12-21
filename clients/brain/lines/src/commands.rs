@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The line grammar: one command per line, parsed as soon as its newline
 //! arrives. Port of `sayripple/commands.py` (parse_line, LineParser, the
 //! 0-1000 grid), output for output: the same Command or Rejected, the same

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A cache write must not cost the caller a successful model lookup."""
 
 import json

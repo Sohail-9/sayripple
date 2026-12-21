@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The Rust protocol against protocol/sayripple-protocol.v1.json: the same
 //! events in each direction, client payloads with only spec keys and every
 //! required key, and every brain example parses.

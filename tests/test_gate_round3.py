@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Third review of the safety gate (on #73 at 360b03ab), F1 to
 F9, each reproduced with the fake planner and a fake decider scoring every
 action low. No real model is called.

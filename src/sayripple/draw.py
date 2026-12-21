@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Draw lines: shapes, ink and the answer card on the client's overlay.
 
 One line per drawing, in the same stream as click and type (docs/draw.md):

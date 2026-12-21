@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The always-on live session: one realtime model hears the user and watches
 the screen; its function calls become SayRipple line commands.
 

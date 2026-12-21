@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """MCP task status: how a task ended (public #1164), and task ids that never
 answer for another task (public #1159).
 

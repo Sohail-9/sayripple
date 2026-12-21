@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """BENCHMARKS.md is rendered from the raw runs in benchmarks/ by
 scripts/bench_report.py, so every number in it comes from a run file.
 Exported with the public tree."""

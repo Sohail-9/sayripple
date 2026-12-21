@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! SayRipple's safety gate in Rust (Rust brain phase 1).
 //!
 //! This crate holds the parts of `sayripple/safety/gate.py` that are pure

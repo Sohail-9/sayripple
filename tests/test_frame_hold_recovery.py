@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Hold transitions through the real session, gate and acknowledging wire.
 
 Synthetic frames and fake models only: no desktop capture or OS input.

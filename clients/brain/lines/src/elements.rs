@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Accessibility element tables from the client (`ax.elements`). Port of
 //! `sayripple/elements.py`: validating a table, the prompt lines and the
 //! state text the planner and the gate read, and the store's newest table.

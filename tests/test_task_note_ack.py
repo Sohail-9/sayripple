@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A rejected or interrupted note must not reach task history or the client."""
 
 import asyncio

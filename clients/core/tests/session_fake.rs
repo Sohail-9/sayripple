@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! A whole client session against a scripted brain in memory, with the fake
 //! OS backends. Nothing on this machine is captured or touched.
 

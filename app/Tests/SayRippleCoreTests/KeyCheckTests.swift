@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Credentials in a URL, written in pieces so the export leak scan does not read them as an email.

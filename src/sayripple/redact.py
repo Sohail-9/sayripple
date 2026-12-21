@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scrub credentials from text before it is shown or logged.
 
 Provider gateways sometimes echo the request back in an error: the key in a

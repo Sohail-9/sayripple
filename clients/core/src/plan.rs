@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Frame pixels to global points, and a parsed line to the OS-neutral events
 //! an input backend posts. Dry-run reports these as `observed.planned`.
 

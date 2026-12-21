@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Combine
 import CoreGraphics
 import Foundation

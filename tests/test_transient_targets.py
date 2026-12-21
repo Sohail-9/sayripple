@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Open menus, popovers, sheets and dialogs are targeted first: the brain
 keeps the client's `layer`, marks it in the prompt and prefers it over a
 control with the same name behind it."""

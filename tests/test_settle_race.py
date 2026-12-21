@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """_settle and the frame that beats the acknowledgement (docs/perf.md, "Two-tier safety check").
 
 A client's next frame can reach the brain before the acknowledgement of the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Audio sources yielding mono PCM16 chunks: WAV files (real-time paced or
 fast) and the live microphone (optional `voice` extra)."""
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Small checks of the CI gate (make ci) that no off-the-shelf tool does. Stdlib only.
 
     python3 scripts/ci/gate.py pins [--out FILE]   every Python dependency is pinned exactly;

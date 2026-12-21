@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Companion polish on the brain side: memory as planner context, and Insert
 (an answer typed through the safety gate in the session's mode). Fake
 provider, dry run, no real input."""

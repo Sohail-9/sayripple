@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exercise doctor through the real Gemini adapter without sending requests."""
 
 from unittest.mock import AsyncMock

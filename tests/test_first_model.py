@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The default model is the benchmark's best for the first provider that works
 on this computer, read from model_picks.json, with the same rule in the app
 and the brain. A model that failed a safety check is never a default."""

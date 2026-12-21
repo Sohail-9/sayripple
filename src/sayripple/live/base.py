@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared types for always-on live sessions.
 
 A live backend is one persistent realtime session with a multimodal model:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The machine-readable protocol (protocol/sayripple-protocol.v1.json) against
 the Python brain and the Swift client. No sockets, no models, no OS input.
 

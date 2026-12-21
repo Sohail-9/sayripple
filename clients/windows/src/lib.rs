@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! SayRipple client for Windows.
 //!
 //! The session, protocol, safety and privacy rules come from

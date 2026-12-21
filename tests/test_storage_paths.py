@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Blank directory settings must never silently select the working directory."""
 
 import json

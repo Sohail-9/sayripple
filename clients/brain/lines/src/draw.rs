@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Draw lines: shapes, ink and the answer card on the client's overlay.
 //! Port of the parser half of `sayripple/draw.py` (parse, format_line,
 //! to_frame, asks_for_secret, strip_links); the draw budget comes with the

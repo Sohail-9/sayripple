@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # SayRipple AppImage entry point.
 #
 #   SayRipple.AppImage [client flags]   start the brain on 127.0.0.1:8765 if

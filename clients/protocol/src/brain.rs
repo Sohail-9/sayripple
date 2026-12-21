@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The brain's side of the wire: every client-to-brain payload with every
 //! field of its schema, and the brain-to-client payloads the client crates
 //! do not decode yet. Rust brain phase 1.

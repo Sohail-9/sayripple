@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /// A delayed transition belongs to the permission page which scheduled it.
 public enum PermissionAdvance {
     public static func afterDelay<Page: Equatable>(

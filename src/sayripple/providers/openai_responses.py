@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Stream text commands from the OpenAI Responses SSE endpoint."""
 
 import base64

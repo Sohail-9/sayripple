@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Brain shutdown never waits for a control request in flight (public #974,
 from the intent of public PR #1006).
 

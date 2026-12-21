@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Shared core of the SayRipple Windows and Linux clients.
 //!
 //! Everything here is OS-neutral and runs on any machine: the wire protocol,

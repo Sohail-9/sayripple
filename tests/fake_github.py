@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A fake GitHub releases feed on 127.0.0.1, for update tests only.
 
 Used by tests/test_update.py and app/scripts/e2e_update.sh. Stdlib plus

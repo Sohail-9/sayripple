@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/ci/release_files.py: only installers, the cask, the SBOM and
 SHA256SUMS reach a release, and release.yml checks dist/ before uploading it."""
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`platform` in session.create: the planner, the safety gate and instant
 commands use ctrl shortcuts for Windows and Linux clients, cmd for macOS."""
 

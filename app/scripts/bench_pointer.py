@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pointer bench on FixtureApp: per-step latency and click accuracy.
 
 Compares the path the fake planner uses today (an AX lookup, `sayripple-client locate`,

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! AT-SPI accessibles to the core's normalized nodes, and the walk over one
 //! application's tree.
 //!

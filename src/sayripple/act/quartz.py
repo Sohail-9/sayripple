@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live input injection with Quartz CGEvent. Only used with --live.
 
 Every event we post carries OUR_TAG in kCGEventSourceUserData so the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Dexter step rows to SayRipple command lines (pure, no I/O).
 
 A Dexter step is a few mouse rows 33 ms apart, all aimed at one cursor

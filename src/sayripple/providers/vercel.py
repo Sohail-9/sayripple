@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Vercel AI Gateway: one key (AI_GATEWAY_API_KEY), models from many labs.
 
 Spec `vercel:<provider/model>`, e.g. `vercel:google/gemini-3.1-flash-lite`.

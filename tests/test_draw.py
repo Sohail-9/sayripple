@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Drawing on screen: the draw grammar, its limits, the capability gate, soft
 failures, draw.event feedback and the answer card (docs/draw.md).
 

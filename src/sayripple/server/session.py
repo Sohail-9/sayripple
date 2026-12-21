@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One app, one task store and at most one acting turn at a time."""
 
 import asyncio

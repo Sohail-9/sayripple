@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Warm only the selected path: a session with the Codex planner starts its
 app-server when it opens, so the first request does not wait for it. One
 app-server, never two; nothing about the screen is sent; closing the session

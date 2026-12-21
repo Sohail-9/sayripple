@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Top-level windows as X11 lists them, and which of them a Private-mode
 //! frame may be built from. Pure: the X11 backend fills `X11Window` from
 //! `_NET_CLIENT_LIST_STACKING` (or the root's children without a window

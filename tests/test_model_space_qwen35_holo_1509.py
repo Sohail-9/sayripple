@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Qwen3.5 and Holo3.1 point on a 0-1000 grid, not in pixels (public #1509).
 
 Served through Ollama, LM Studio, vLLM or any OpenAI-compatible server, these

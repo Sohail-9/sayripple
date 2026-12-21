@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Only well-formed saved model lists can answer a request or provide an offline fallback."""
 
 import json

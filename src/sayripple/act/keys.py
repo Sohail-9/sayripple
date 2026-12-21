@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Key names -> macOS virtual key codes (ANSI layout) and modifier flags.
 
 Pure data, no pyobjc import, so the parser and tests can use it anywhere.

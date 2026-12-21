@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Line-command grammar, mirror of `sayripple/commands.py`.

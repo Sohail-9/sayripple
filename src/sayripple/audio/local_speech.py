@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Speech-to-text on this computer: a small catalog of open models, run by
 ONNX Runtime on the CPU through onnx-asr.
 

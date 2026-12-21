@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Validate the request before starting a CLI session, including in dry-run mode."""
 
 from unittest.mock import AsyncMock, Mock

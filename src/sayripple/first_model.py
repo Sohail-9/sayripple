@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The default model: the benchmark's best for the first provider that works.
 
 Defaults come from model_picks.json (written by scripts/bench_report.py from

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Screen grab backends. Each returns a PIL image already at the target size.
 
 - ScreenCaptureKit (macOS 14+): SCScreenshotManager with an SCContentFilter

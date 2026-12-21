@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A synthetic app drives real session jobs. No WebSocket, capture, input or model service."""
 
 import asyncio

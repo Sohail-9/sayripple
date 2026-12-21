@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """scripts/bench_speed.py (make bench-speed): the end-of-speech timing trace
 runs offline and reports what it measured. Exported with the public tree."""
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// A small dynamic JSON value, used for event payloads whose shape the brain

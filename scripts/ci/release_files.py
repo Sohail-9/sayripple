@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Check the release folder before anything is attested or uploaded. Stdlib only.
 
     python3 scripts/ci/release_files.py <dist-dir>

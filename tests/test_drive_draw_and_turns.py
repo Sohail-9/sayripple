@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Drive mode: the planner knows it can draw with the mouse, and gets 10 turns.
 
 Gemini Flash Lite answered "I can't draw" to a Drive task that asked for a

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Repeat detection also applies to failed completion checks and app sessions (#95)."""
 
 import asyncio

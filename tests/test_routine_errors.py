@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A routine set the brain refuses says which routine and why.
 
 The client sends up to 32 named routines with `routines.set`. One malformed

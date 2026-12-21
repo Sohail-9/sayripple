@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Render a local synthetic fixture set with macOS say."""
 from pathlib import Path
 import subprocess

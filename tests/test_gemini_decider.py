@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Gemini Decision models on Google's Decisions API (`--decider gemini-decision`).
 
 Request and reply shapes follow https://aistudio.google.com/docs/decisions-api

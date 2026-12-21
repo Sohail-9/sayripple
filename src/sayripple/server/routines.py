@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Session-only routine lookup and gated replay. The client owns its local files."""
 
 from __future__ import annotations

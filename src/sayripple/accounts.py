@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Agent CLIs signed in on this computer ("Signed in on this Mac").
 
 Runs each CLI's own status command, all at once, each with its own

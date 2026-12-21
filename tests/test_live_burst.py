@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live frame rate right after an act (public #71), on simulated time.
 
 The fake backend counts the frames the Live agent sends while the client

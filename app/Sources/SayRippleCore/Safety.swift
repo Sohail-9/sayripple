@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Monotonic session clock in seconds; starts at 0 on `session.create`.

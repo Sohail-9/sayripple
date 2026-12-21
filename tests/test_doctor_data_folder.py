@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`sayripple doctor` reports the data folder instead of leaving users to guess.
 
 Each test builds a real folder with a real store in it and reads the lines a

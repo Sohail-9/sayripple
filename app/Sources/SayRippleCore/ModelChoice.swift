@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Pure logic for "is the selected model able to do real work, and if not,

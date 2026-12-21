@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Provider registry: "vendor:model" -> Provider instance (lazy imports)."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """WebSocket sessions and an owner-only local control channel.
 
 POSIX uses a unix socket in ~/.drift (0700). Windows has no asyncio unix

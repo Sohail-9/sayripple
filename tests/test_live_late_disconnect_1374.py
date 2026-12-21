@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1374: a late Live disconnect reported an old error after a retry.
 
 When the provider dropped Live, the old backend's close could finish after

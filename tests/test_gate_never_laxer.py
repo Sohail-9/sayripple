@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The deny check is never laxer than main's reading of $'...' before #340
 (review). normalize_for_deny keeps that reading (ansi_c_strings_v1)
 first among its readings; this checks the joined result still denies every

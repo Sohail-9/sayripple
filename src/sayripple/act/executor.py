@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Executor: runs validated commands as OS input (live) or prints them (dry-run)."""
 
 from __future__ import annotations

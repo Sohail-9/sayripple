@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`fake` replays a script from SAYRIPPLE_FAKE_SCRIPT_FILE for offline benches.
 
 A wrong path or a non-UTF-8 file used to escape as a raw OSError /

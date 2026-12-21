@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// "Use my ChatGPT plan": the brain plans through the Codex CLI the user

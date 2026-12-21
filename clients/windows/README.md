@@ -265,3 +265,4 @@ on every pull request, with Python 3.13 as the host.
 ```
 pwsh clients/windows/packaging/build-msi.ps1 -HostPython python
 ```
+<!-- SPDX-License-Identifier: MIT -->

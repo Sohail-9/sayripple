@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The AppImage needs the host's libpipewire. Without it, AppRun says what to
 install instead of the loader's "cannot open shared object file", and never
 starts the client or a brain. Fakes stand in for the client and the Python."""

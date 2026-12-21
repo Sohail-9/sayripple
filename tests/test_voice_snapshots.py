@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Only build partial speech snapshots the voice pipeline can use."""
 
 import asyncio

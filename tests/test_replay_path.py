@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A run log path that is not a regular file is refused, not read forever.
 
 `sayripple replay /dev/zero` pulled the device into memory until the process

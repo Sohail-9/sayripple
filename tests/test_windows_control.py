@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows control channel: loopback TCP port + per-run token.
 
 The token server and the endpoint reader are plain asyncio TCP, so they are

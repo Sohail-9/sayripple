@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The CI gate's own checks (scripts/ci/gate.py) and the Windows skip list (tests/conftest.py)."""
 
 from __future__ import annotations

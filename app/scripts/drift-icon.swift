@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import AppKit
 let dir = URL(fileURLWithPath:CommandLine.arguments[1])
 func rgb(_ r:CGFloat,_ g:CGFloat,_ b:CGFloat) -> NSColor { NSColor(srgbRed:r,green:g,blue:b,alpha:1) }

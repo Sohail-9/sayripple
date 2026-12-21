@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Companion settings: shortcuts, microphone, memory. Stored as one JSON

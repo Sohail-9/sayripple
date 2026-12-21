@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Drive the standalone planner with generated frames and a recording backend."""
 
 import asyncio

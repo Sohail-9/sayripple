@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Which display server the session runs on, and which backends that means.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

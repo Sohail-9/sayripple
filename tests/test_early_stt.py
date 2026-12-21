@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Early transcription (audio/early.py): transcribe in the pause before push
 to talk is released, and use it only when nothing was said after the pause."""
 

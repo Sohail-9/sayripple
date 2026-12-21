@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows low-level input hooks: parsing logic + hook install/stop smoke test.
 
 No user input is synthesized; the hook is installed and immediately removed.

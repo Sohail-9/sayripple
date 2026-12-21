@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Built-in updates against a fake GitHub on 127.0.0.1 (tests/fake_github.py).
 
 The client's host check is pointed at the fake through Feed.loopback, the

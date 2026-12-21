@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Consent before the first frame of a real run, as the Mac app's disclosure
 //! screen (`Disclosure.Consent`): the user sees who receives the screen, text
 //! and audio, and says yes before anything is captured. The answer is kept

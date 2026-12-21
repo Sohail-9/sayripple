@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Drawing with the mouse: never a signature, and a stroke limit in code.
 
 Follow-up to #252. Drawing a signature signs for the user, so the prompt no

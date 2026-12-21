@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Install SayRipple, the open-source voice and screen agent, in one line:
 #
 #   curl -fsSL https://raw.githubusercontent.com/Sohail-9/sayripple/main/docs/install.sh | sh

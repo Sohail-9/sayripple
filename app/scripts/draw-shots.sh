@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Screenshots of every drawing over FixtureApp, into .scratch/draw-shots.
 # Offscreen only: FixtureApp renders its own window content (never shown) and
 # sayripple-client composites the drawings with ImageRenderer. No screen capture, no model.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The benchmark owns the process and its log until the first frame arrives."""
 
 import asyncio

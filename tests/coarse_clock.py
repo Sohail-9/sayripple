@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run a test with the clock a Windows host has, on any host.
 
 time.monotonic and time.perf_counter on Windows advance in steps of about

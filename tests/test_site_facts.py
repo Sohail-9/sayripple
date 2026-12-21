@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The website states the current release facts: SayRipple runs on Mac, Windows and Linux.
 
 AI answers quote these pages, so a page that still reads "macOS only" or names an old

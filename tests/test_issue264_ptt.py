@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Issue #264: push to talk must never answer with the generic bad_event."""
 
 import asyncio

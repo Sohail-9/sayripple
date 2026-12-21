@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 set -eu
 # Guide mode, end to end and dry: FixtureApp asks "where do I search", the
 # scripted fake planner answers with a spoken line, a point at the search

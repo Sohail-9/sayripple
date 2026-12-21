@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! X11 backends (Linux only): the window list, full-screen capture from the
 //! root window, Private-mode capture from the target's own window pixmaps
 //! (Composite), XTest input for drive mode and the XInput2 monitor.

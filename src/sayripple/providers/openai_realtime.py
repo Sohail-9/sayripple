@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One explicit turn per WebSocket. Audio chunks are raw mono PCM16LE at 24 kHz."""
 
 import asyncio

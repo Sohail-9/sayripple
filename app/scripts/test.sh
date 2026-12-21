@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Run the Swift test suite.
 #
 # With full Xcode, plain `swift test` works. With Command Line Tools only,

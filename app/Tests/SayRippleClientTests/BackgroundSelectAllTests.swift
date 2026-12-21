@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import ApplicationServices
 import Foundation
 import Testing

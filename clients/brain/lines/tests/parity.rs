@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Differential test: the Rust line parser against the Python parser's results.
 //!
 //! `tests/fixtures/lines_cases.json` is written by

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Differential test for phase 2b: element tables, the element store,
 //! input event plans, the screenshot mapping and the draw budget, against
 //! the Python brain's answers in `tests/fixtures/lines_cases.json` (`act`).

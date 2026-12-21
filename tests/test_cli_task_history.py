@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One-shot CLI requests share a database, not a task's notes."""
 
 from contextlib import closing

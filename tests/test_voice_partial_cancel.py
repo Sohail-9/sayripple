@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A recognizer or decider can return a result even after being cancelled."""
 
 import asyncio

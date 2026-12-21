@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Bypasses of the safety gate's name floor found in review of #69, worst
 first, each replayed with the fake planner writing the lines a model could
 write and a fake decider scoring every action low (0.1), as the live decider

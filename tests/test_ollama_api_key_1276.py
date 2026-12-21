@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1276: OLLAMA_API_KEY reaches the `ollama` vendor.
 
 The OpenAI-compatible provider sends `Authorization: Bearer <key>` when it

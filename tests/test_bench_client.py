@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A failed bench client start must not leak the log file or the child."""
 
 import asyncio

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Refresh locally without more uploads: when the screen changes during a
 turn, the brain reads the accessibility table the client sends for that
 frame and asks a model about a stale plan only when the table changed."""

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Capture SayRipple UI screenshots into ../.scratch/ui/, each cropped to a
 # SayRipple-owned window (the demo stage or an app window), never the desktop.
 #

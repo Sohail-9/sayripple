@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// A global keyboard shortcut: one key plus modifiers. Pure, so the rules

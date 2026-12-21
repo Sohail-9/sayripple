@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """doctor must not say "All good" when the selected local provider cannot serve a model (#113)."""
 
 import httpx

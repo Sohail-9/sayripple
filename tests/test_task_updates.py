@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Per-task updates on one connection, using the real in-memory task store."""
 
 import asyncio

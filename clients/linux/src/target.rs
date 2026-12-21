@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! `--private NAME` to one app instance (pid plus /proc start time).
 //!
 //! Candidates are the processes that own a top-level window (X11) or an

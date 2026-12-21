@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Key names: the canonical names the brain plans with, their aliases, and
 //! `cmd+shift+t` combos, and the macOS key codes and modifier flags
 //! `act.events` plans with. Port of `sayripple/act/keys.py`.

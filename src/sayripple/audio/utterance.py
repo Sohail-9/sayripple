@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """What a push-to-talk recording asks for, before anything is planned.
 
   heard_speech(pcm, rate)   False for silence: nothing is transcribed (or sent

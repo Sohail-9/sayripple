@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Push-to-talk errors should say which part failed, even in the 40-character overlay."""
 
 import asyncio

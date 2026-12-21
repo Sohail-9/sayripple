@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! UI Automation elements to the core's normalized accessibility nodes. Pure:
 //! the real backend reads these fields with IUIAutomation (cached properties,
 //! a cache request scoped to the target's top-level windows) and hands them

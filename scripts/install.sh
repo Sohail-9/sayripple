@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # From a fresh clone to a working SayRipple.app in one command.
 #
 #   scripts/install.sh            Python brain in .venv + SayRipple.app (release build)

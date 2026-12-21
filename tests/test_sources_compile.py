@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Every Python source file compiles.
 
 A merge on public PR #1006's branch left two bare branch names in the

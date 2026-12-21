@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # SayRipple: one-word entry points. Everything stays inside this folder (.venv, app/build).
 PY := .venv/bin/python
 CLI := $(PY) -m sayripple.cli

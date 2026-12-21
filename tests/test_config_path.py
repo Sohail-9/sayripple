@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A config path that is not a regular file is refused, not read.
 
 `--config /dev/zero` pulled the device into memory until the process died with

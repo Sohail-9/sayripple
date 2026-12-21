@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Accessibility (AX) helpers: read the element under a point, press it.
 
 Reading needs the Accessibility permission. All calls fail soft (return None)

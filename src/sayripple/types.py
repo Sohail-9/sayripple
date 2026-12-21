@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared value types used across providers, deciders, capture and the brain.
 
 Kept dependency-free so every module (and every provider adapter) can import it.

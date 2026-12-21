@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """ChatGPT plan provider: plans through the user's own Codex CLI.
 
 `chatgpt:` runs the Codex CLI the user already installed and signed in with

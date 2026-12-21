@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Tests for LiveAgent target reference resolution in act() command lines."""
 
 from __future__ import annotations

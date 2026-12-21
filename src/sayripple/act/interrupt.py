@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Listen-only OS input monitor: real user input interrupts the agent, Esc x2 kills.
 
 macOS uses a CGEvent tap (kCGEventTapOptionListenOnly); Windows uses

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Keep the planner's zooms and accessibility hints tied to the same region."""
 
 import asyncio

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from sayripple.commands import Command, LineParser, Rejected, parse_all, parse_line
 
 

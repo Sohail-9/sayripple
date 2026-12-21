@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """First-run helpers: doctor fixes in plain words, serve fallbacks, the no-key demo."""
 
 import asyncio

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Portable JSON fallback and shared answer validation."""
 
 import json

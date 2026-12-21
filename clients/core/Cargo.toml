@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-client-core"
 description = "Shared core of the SayRipple Windows and Linux clients: protocol, session, safety, privacy filters, fakes"

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Energy VAD with adaptive noise floor and hangover. Pure Python.
 
 The utterance ends after `hangover_ms` of silence. A steady sound below the

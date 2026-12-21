@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Built-in updates end to end, all on this Mac (design: src/sayripple/update.py):
 #   two ad-hoc signed stub apps (0.2.0 and 0.3.0) in .scratch/e2e-update,
 #   0.3.0 in a DMG published on a fake GitHub on 127.0.0.1 with a signed

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The agent must not start a second SayRipple agent by typing its CLI into a
 terminal (public #63). On a real Windows run under `--live`, `open` failed and
 the model typed the `sayripple run --live --yes-live ...` command it saw on

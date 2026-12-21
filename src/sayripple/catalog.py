@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live model catalogs (OpenRouter, Vercel AI Gateway) filtered to models that
 can drive SayRipple: they take images and call tools.
 

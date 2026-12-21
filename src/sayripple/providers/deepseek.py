@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DeepSeek Chat Completions (OpenAI format), streamed.
 
 `deepseek:deepseek-flash` always names the newest Flash model, which reads

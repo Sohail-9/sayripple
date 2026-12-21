@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Windows.Graphics.Capture. Full screen (the default): one capture item for
 //! the chosen monitor. Private mode (opt-in): one item per top-level window of
 //! the bound app instance, composited on black; no window means no frame,

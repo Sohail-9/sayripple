@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """URL rules for open. No DNS, network calls or application lookup."""
 
 from __future__ import annotations

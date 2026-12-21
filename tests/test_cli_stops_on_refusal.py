@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The CLI planner stops when an action fails or the user declines it.
 
 Ports public #296 (Theskr142). A declined or failed line inside `point`

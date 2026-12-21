@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Screenshot pixels <-> global display points. Pure math, unit tested.
 
 The model sees a downscaled screenshot of one display (W x H pixels). CGEvent

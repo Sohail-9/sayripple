@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Safety gate: allow / confirm / deny every command before it runs.
 
 Order of checks:

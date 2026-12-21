@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Decider contract: bounded, typed judgments answered by a fast backend.
 
 Backends: OpenAI Decisions API (`openai:<model>`), Google's Gemini Decisions

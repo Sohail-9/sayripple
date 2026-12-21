@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Planned events to Linux input operations, and the background-mode rule.
 //!
 //! Background mode never touches the pointer or the keyboard: on Linux it

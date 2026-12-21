@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Agent CLIs signed in on this computer, with fake CLIs in a throwaway home.
 
 No real codex, claude or agy runs: PATH is empty and the fakes sit in the home's

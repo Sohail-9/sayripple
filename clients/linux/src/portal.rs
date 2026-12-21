@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! xdg-desktop-portal rules for Wayland, pure so they are tested on any OS.
 //! The D-Bus calls are in `portal_dbus` (Linux only).
 //!

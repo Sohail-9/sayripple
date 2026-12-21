@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Task store (SQLite): active / queued / done tasks, notes and history."""
 
 from __future__ import annotations

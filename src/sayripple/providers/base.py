@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Provider contract shared by every model adapter.
 
 A provider streams plain text. The brain parses complete command lines out of

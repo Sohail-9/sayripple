@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Small Win32 helpers shared by the Windows-only backends.
 
 ctypes only: no new dependency, and nothing here is imported on other platforms

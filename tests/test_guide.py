@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Guide mode: explain, point and draw, never act.
 
 No TCP, no model calls, no OS input: the server runs on a unix socket, the

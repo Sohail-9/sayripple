@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The client against the real Python brain with the scripted fake model
 //! (`fake:demo`), over a loopback WebSocket. Fake OS backends: nothing on
 //! this machine is captured or touched.

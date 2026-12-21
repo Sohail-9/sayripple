@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Browser shortcuts (find bar, back, forward, reload, new tab) run locally
 only when a known browser is the app input goes to: the target app, else the
 app the client reports in front. Elsewhere the same keys do something else

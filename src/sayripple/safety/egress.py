@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Which providers and deciders a caller may pick (public #957).
 
 An MCP caller can name a provider or a decider for a task (`sayripple_run_task`),

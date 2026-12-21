@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Per-provider coordinate conventions: Gemini points on a 0-1000 grid.
 
 The numbers below are the lines Gemini 3.1 Flash Lite actually wrote in the

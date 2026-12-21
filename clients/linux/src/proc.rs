@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Process identity on Linux: a pid plus its start time from /proc, so a
 //! reused pid never passes as the bound target.
 

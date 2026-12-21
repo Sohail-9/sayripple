@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Python `str` operations the brain's parsers rely on, with Python's
 //! character tables: `strip()`, `split()`, `isprintable()`, `float()` and
 //! `int()` of decimal digits from any script, `round()` (ties to even),

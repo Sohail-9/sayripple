@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Input. Background mode: window messages posted to the bound target only
 //! (the window under the point, or the target's focused window), checked
 //! against the target's pid and start time; the pointer never moves.

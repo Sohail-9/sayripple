@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The one-line installer (install.sh served by the website).
 
 Runs the real script against a fake release folder (file:// URL) with a good

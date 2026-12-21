@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A provider or decider spec that names nothing is a config error, not a crash.
 
 `--provider openrouter:` (no model), `--provider nonsense`, and the same strings

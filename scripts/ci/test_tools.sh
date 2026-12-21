@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Offline check of the gate's Make graph. No packages, downloads or compiler.
 set -eu
 cd "$(dirname "$0")/../.."

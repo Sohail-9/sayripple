@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`sayripple doctor`'s report has to read on the terminal it is printed to.
 
 On a 40-column window (a split pane, a phone SSH session, Windows Terminal at

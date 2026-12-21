@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One version for a release: every copy matches pyproject.toml, and the Release
 workflow refuses a tag that does not. A copy that lags makes a release that
 reports the wrong version (sayripple --version, the MSI, the Mac updater)."""

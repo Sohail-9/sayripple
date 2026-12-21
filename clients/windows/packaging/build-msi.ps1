@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 <#
 .SYNOPSIS
   Build the SayRipple MSI for Windows x64: the client and the bundled brain.

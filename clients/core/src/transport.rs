@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The WebSocket to the brain, and an in-memory pair for tests.
 //!
 //! The skeleton speaks plain `ws://` to a brain on this machine only

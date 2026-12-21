@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Resolve a spoken target ("the search field", "the second result") to a point.
 
 Order, cheapest first:

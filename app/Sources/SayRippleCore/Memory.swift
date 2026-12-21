@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// A small local memory of the user's recent tasks and stated preferences.

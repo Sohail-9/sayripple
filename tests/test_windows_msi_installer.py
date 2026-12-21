@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """What a Windows user sees after installing the MSI (public #920, #925).
 
 The v0.2.0 MSI had no setup screens and no Start menu entry: it copied files

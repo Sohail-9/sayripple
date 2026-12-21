@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A planned task that ends without `done` says why, in the overlay, in
 History and in brain.log (#96)."""
 

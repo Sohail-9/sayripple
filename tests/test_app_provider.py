@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The app's model choice against the user's config (public #1276): with a
 minimal config.toml that names a model for the same local server, that model
 is used, not the app's Local default. A model on another service does not

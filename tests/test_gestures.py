@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pointer lane: the move threshold must compare against the last sent point.
 
 A step smaller than MOVE_MIN_PX is dropped on purpose, but the pointer only

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """computer.safety.started names where a line will act, so the overlay can fly
 there while the gate decides. Feedback only: a line the user declines still
 never reaches the client."""

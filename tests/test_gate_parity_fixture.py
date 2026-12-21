@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Rust gate's parity fixture still says what this Python gate does.
 
 clients/brain/gate/tests/fixtures/gate_cases.json holds the Python gate's

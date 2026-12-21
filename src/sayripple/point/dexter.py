@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DexterPointer: a fast pointer lane backed by a dexter-server.
 
 The planner hands over one short instruction (`Click the "Apply" button`).

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! A Python `re` pattern on fancy-regex: `search`, `match`, `fullmatch`,
 //! `sub` and `split` with Python's semantics, the pattern text unchanged
 //! (translated by [`crate::pattern`]).

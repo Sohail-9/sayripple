@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run the brain's host-dependent parts as on one OS, whatever OS runs the tests.
 
 A client only talks to a brain on its own machine (loopback), so a macOS

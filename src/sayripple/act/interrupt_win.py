@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows low-level input hooks: WH_KEYBOARD_LL + WH_MOUSE_LL (ctypes).
 
 Listen-only: the hooks always call CallNextHookEx and never modify or block

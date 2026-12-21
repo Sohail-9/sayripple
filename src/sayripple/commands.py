@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Line-command grammar, incremental parser and validation.
 
 One command per line; a line is executed as soon as its newline arrives.

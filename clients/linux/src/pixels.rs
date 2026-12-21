@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Pixels: X11 ZPixmap (or PipeWire BGRx/RGBx) rows to RGB, a black canvas
 //! that only the target's windows are pasted on (Private mode), downscaling
 //! and JPEG. Pure, so it is tested on any OS.

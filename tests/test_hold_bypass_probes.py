@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A delete shortcut split across hold and press lines must still ask.
 
 Ports public #332 (chenyangsu) as dev's gate takes it. The probes follow

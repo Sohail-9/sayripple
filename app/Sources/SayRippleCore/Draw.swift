@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Draw lines (docs/draw.md), mirror of `sayripple/draw.py`: shapes, ink

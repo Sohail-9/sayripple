@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The timing table has to line up whatever the command contains.
 
 Every column is padded to a fixed width, and that width was counted in

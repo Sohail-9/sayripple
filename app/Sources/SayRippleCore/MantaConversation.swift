@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Local wake front end. A 40 ms, 24 kHz PCM16 stream is segmented before

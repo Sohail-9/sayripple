@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A push-to-talk recognizer can take time to close after cancellation."""
 
 import asyncio

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The gate's rule layer: hard deny and always-confirm rules (`rule_check`)
 //! and which commands get a risk check (`needs_risk_check`). Port of
 //! `SafetyGate.rule_check`, `needs_risk_check`, `closes`, the

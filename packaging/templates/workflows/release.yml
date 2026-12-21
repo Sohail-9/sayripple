@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # On a v* tag: build the downloads whose build scripts are in the tree, then
 # a DRAFT release with them, SHA256SUMS, an SBOM and build provenance
 # attestations. Never publishes: a maintainer reads the draft and publishes it.

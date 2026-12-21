@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """No TCP, external services or real OS input. Exercise actual WebSocket frames."""
 
 import asyncio

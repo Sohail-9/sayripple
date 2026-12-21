@@ -40,3 +40,4 @@ Anyone who says the phrase may start sharing your screen and microphone. Use the
 ## Development
 
 See the [repository guide](README.md#development) for build and test instructions and the [notices](NOTICE.md) for licensing.
+<!-- SPDX-License-Identifier: MIT -->

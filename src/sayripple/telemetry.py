@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Local-only JSONL log of timings and events. Nothing ever leaves the machine.
 
 One file per session under `runs/`. Each line is a JSON object with `t`

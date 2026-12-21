@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from codecs import BOM_UTF8
 
 import pytest

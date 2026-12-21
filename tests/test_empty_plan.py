@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A stream can have valid events and still give the planner no text (#832)."""
 
 import asyncio

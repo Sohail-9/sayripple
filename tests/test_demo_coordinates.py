@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The first-run demo must fit the downscaled screenshot."""
 
 import asyncio

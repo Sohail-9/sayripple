@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Recording and resolving routine steps does not need a screen or a model."""
 
 import json

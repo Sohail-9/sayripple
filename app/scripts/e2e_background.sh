@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # End-to-end: real brain (fake provider) + sayripple-client in background mode + FixtureApp.
 # Types "Jev" into FixtureApp's search field and presses Search through the
 # brain's command path, then reads the result back over AX. Injects input

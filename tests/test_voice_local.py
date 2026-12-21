@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Voice that stays on the Mac (whisper-local) and the spoken-language setting.
 
 Every test that talks to a speech-to-text server runs with networking to

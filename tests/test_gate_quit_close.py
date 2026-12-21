@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Quitting an app and closing a window or tab always ask, even at risk 0,
 like deleting: cmd+q and cmd+w on macOS; alt+f4, ctrl+f4, ctrl+w and ctrl+q
 on Windows and Linux. Before, the gate allowed them in every acting mode

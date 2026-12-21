@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Public issue #166: `run --voice-file` told a transcription outage apart from
 silence. A failed final transcription (503, no server) used to print "no
 utterance addressed to the agent", the same as a silent WAV. Now it says

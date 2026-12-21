@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import SwiftUI
 
 /// Upper-left tip stays at the computer-use hotspot throughout the wing cycle.

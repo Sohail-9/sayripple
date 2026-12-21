@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One agent acts on this computer at a time (safety/acting.py, public #63
 follow-up): a second live run refuses while another one holds the lock,
 however it was started."""

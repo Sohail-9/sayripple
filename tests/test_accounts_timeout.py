@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A status probe that runs past its deadline is stopped, also where os.killpg does not exist (Windows)."""
 
 from __future__ import annotations

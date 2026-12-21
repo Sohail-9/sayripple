@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Thinking counts against maxOutputTokens on the Gemini API.
 
 Measured 2026-12-16: gemini-4-hydrogen at thinkingLevel low spent 53 to 183

@@ -22,3 +22,4 @@ Please report privately to the maintainers (open a private security advisory on 
 - `runs/*.jsonl` contains the prompts, typed text and model output. Keep it private.
 - Exclude apps from capture with `--exclude-app <bundle id>` (for example a password manager).
 - Command line: grant Screen Recording, Accessibility and Input Monitoring only to the terminal you run it from. Mac app: grant Screen Recording, Accessibility and Microphone to SayRipple itself (Input Monitoring only if macOS asks), not to a terminal.
+<!-- SPDX-License-Identifier: MIT -->

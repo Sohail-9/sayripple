@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Every spec name maps to the vendor whose key it reads.
 
 A spec name with no alias in cli._key_vendor looks up a key under its own name

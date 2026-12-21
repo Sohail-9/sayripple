@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """While the Mac app holds screen frames (it cannot hide a focused password
 field, or has no Accessibility access) it says so in client.state. The brain
 then starts no turn and Live acts on nothing, since the newest frame may be

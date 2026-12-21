@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """#544: push-to-talk with "Voice stays on this Mac" and no Whisper server
 must name the cause within the app's 40-character error bubble."""
 

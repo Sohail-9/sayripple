@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import SwiftUI
 
 /// SwiftUI's `State` property wrapper under a name that is not a macro.

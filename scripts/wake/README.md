@@ -29,3 +29,4 @@ build/manta-mic
 ```
 
 Grant microphone access if prompted and rerun the mic command. During its 24 seconds, speak three isolated targets and two near matches separated by pauses. The probe samples channel one, resamples by nearest sample and reports levels, segment scores and local synthesis timings. It saves no audio. For labeled trials including Apple verification use Settings → Voice → Local wake benchmark.
+<!-- SPDX-License-Identifier: MIT -->

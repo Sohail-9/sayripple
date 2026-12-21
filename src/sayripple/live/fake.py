@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scripted live backend for tests and offline benches (no network).
 
 It behaves like a realtime model from the outside: it listens to the audio

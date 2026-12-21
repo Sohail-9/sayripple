@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A TOML value must match the field it sets.
 
 tomllib keeps strings, numbers and booleans apart, so without a check a

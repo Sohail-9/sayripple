@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Speed benchmark: from the end of speech to what the user sees.
 
     .venv/bin/python scripts/bench_speed.py                 # 30 runs per scenario, seed 1

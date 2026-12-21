@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Cross-platform WebSocket test transport.
 
 POSIX tests use real unix sockets under /tmp (short paths, as before).

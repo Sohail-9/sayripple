@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Release-lead checks for saved-task replay (#138, public #539).
 
 Each replayed step goes through the safety gate as if it were new. A yes

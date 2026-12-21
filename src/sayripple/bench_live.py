@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`sayripple bench live`: Live mode vs the planner loop on FixtureApp.
 
 Each run: fresh FixtureApp (opened in the background, never activated), the

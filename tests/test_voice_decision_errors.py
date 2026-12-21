@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A failed decision after successful transcription is different from a negative answer."""
 
 import asyncio

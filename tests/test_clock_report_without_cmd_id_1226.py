@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """public #1226: "Task failed: KeyError: 'cmd_id'" on Windows with Gemini.
 
 A line the brain refuses before it gets a command id (in Background mode a

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 <#
 .SYNOPSIS
   Install the built SayRipple MSI, check what a user sees, then remove it.

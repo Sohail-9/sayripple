@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """`inspect` never aborts the turn (public #938).
 
 Background, Calculator: turn 2 began with `inspect 250 120 88 60` then

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Signals sent to AppRun stop the processes it owns, without a real desktop or brain."""
 
 import os

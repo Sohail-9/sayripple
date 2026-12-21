@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Wayland backends over xdg-desktop-portal (Linux only): ScreenCast capture
 //! (frames from PipeWire), RemoteDesktop input for drive mode, and the
 //! GlobalShortcuts stop shortcut.

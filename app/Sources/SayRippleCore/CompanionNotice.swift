@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// What the companion says when something goes wrong, in two sizes: a plain

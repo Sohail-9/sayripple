@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Return in a focused chat box asks on a planner turn (dev #353).
 
 Once a planner turn clicked a text field, the brain knew the focus, so the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Check the built Windows MSI and its client before anyone installs them. Stdlib only.
 
     python3 scripts/ci/check_msi.py tables <SayRipple-x.y.z-x64.msi>

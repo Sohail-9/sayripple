@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Review findings 5 and 6 on #73: the mouse button is let go where
 it went down, not over whatever a drag ended on.
 

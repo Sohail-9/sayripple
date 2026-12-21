@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The MSI build's remapping flags are temporary, even when Cargo fails."""
 
 import os

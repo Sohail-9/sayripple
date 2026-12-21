@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Stop is honoured right before every send (#127).
 
 The brain checked the kill switch and `interrupted` only on entry to

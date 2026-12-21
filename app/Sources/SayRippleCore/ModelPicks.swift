@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// The planner benchmark's picks, read from model_picks.json (written by

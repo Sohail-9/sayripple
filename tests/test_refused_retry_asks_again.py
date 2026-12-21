@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Public #391 + #416: a refused action that the planner retries asks the user again.
 
 Background mode, a line the gate always asks about (cmd+delete). The user

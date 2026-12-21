@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live input injection on Windows via SendInput (ctypes, no new dependencies).
 
 Every event carries OUR_TAG in dwExtraInfo so the low-level input hook can

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One Decisions request per shared observation."""
 
 import os

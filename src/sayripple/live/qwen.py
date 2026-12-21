@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Qwen Omni realtime backend (Alibaba Model Studio, qwen3.8-omni-flash-realtime).
 
 EXPERIMENTAL and UNTESTED against the live API: no DashScope key was

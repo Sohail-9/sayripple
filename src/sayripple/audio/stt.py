@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pluggable speech-to-text. Specs:
 
   openai:<model>          OpenAI /v1/audio/transcriptions (e.g. gpt-4o-mini-transcribe)

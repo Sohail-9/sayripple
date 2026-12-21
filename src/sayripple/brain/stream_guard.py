@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Run each streamed line once.
 
 A planner's reply reaches the brain as text deltas, and the brain runs each

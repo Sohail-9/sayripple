@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-gate"
 description = "SayRipple brain safety gate in Rust: deny text and key-combination rules, verdict for verdict with the Python gate"

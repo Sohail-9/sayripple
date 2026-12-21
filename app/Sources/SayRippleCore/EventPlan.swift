@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// One OS input event. Pure value, so dry-run, tests and live backends see

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The Windows client against the real Python brain (fake model, fake OS
 //! backends, any OS): session.create says platform windows, so the brain
 //! plans ctrl, never cmd (the Windows key). Dry-run: nothing is posted.

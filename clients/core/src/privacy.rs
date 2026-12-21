@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! What a client may capture and read.
 //!
 //! Two capture scopes. Full screen is the default: the display the user picked.

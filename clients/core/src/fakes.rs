@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Fake OS backends: a fixture frame, a scripted accessibility tree, an input
 //! recorder. They run on any OS and never touch the real screen, pointer or
 //! keyboard, so the whole client is testable on a Mac.

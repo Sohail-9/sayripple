@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Per-app notes (#143): the user's notes for one app reach the model only in
 that app, stay capped, can be turned off, and never weaken safety."""
 

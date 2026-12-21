@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The command lines the brain sends in `computer.commands`, the same grammar
 //! as the Python and Swift parsers:
 //!

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// A dedicated acoustic prefilter for isolated "Hey Manta". Apple still

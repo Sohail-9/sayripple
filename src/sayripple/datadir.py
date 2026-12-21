@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """What SayRipple keeps in its data folder, and whether it can still be used.
 
 `sayripple doctor` prints this: the folder, whether it is private and writable,

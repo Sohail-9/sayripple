@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Accessibility element tables from the client (`ax.elements`, PROTOCOL.md).
 
 The client reads the target app's accessibility tree into a numbered table

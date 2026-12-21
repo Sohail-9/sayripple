@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The deny patterns stay linear on adversarial input (review of #321).
 
 Every prefix with every unit of clients/brain/gate/tests/fixtures/backtracking.json

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The Windows and Linux clients send the `dialog` field of an element (the
 title and text of the dialog, alert or file chooser it sits in), as the Mac
 client does, so the safety gate's dialog floor and the routine replay's

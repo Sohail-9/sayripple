@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A malformed decision answer must be a ValueError, not KeyError/TypeError.
 
 The deciders treat model output as untrusted input: every other bad value

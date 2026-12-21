@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Use the configured language for each utterance, including on a warm model."""
 
 import asyncio

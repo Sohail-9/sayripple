@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Links for `open`: port of `sayripple/open_links.py` (`link_error`),
 //! with the parts of `urllib.parse` it relies on (`unquote`, `urlsplit` and
 //! its netloc checks, `hostname`, `port`) and of `ipaddress` that

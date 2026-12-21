@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """GTK 3 fixture app for the Linux end-to-end test (Xvfb, at-spi2-core).
 
     python3 gtk_fixture.py STATUS_FILE [--name NAME] [--color HEX] [--at X Y]

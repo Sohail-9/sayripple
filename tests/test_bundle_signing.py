@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Source builds keep macOS permissions across rebuilds (public #831).
 
 `make app` signs with a stable identity: the local one when this Mac already

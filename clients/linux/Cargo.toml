@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-linux"
 description = "SayRipple client for Linux (X11 and Wayland)"

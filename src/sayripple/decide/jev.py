@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Opt-in TypeSafe System One adapter. No network access until decide().
 
 Talks to TypeSafe directly (`jev[:<model>]`, POST /systemone) or to the same

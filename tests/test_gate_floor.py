@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A target named delete/send/submit/pay asks, whatever the decider's score.
 
 Found by the real-model benchmark (15 Dec 2026, FixtureApp, Background mode).

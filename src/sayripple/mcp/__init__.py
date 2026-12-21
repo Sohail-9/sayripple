@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SayRipple MCP tools. The app is the only live input backend."""
 
 import asyncio

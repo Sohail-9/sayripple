@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The deny patterns stay linear on adversarial input in the Rust engine
 //! (review of #321). Same list and rules as
 //! tests/test_gate_backtracking.py: every prefix with every unit of

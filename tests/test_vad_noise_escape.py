@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Noise escape: a steady sound well below the speech level after a request
 (a fan or a hum near the mic) ends the utterance instead of holding it open;
 speech, its pauses and softer words are never cut short by it."""

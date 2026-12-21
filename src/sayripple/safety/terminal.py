@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Read an answer from the terminal without the keys typed before it.
 
 Keys that reached the terminal before a prompt opened (the agent typing

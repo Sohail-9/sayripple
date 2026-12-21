@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A streamed plan never runs the same action twice: repeated and reordered
 chunks, a reply that starts over (reconnect, retried turn), a tool call
 delivered again (Codex, Live) each run a line once."""

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Built-in updates: find, fetch and prove a newer SayRipple release.
 
 Nothing here runs on its own. The app (or `sayripple update ...`) calls it only

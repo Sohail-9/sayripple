@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Homebrew cask template, filled at release: the Release workflow sets `version`
 # and `sha256` (the SHA-256 of SayRipple-macOS.dmg as listed in SHA256SUMS) and
 # attaches the filled sayripple.rb to the release. The zero placeholder below

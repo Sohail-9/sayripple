@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exercise Windows command handling on every CI host without touching the desktop."""
 
 import asyncio

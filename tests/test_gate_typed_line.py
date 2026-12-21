@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A Return checks the whole line typed before it (public #63 follow-up).
 
 Each `type` line is checked on its own, so a command typed in pieces passed:

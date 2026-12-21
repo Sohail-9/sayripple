@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import SayRippleCore
 import Testing
 @testable import SayRippleApp

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Checks a pasted API key before it is saved to the Keychain: one free

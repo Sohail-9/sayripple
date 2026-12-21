@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Screenshot pixels to global display points and back. Port of
 //! `sayripple/act/mapping.py`; `tests/parity.rs` checks it against
 //! Python on every mapping the suite used.

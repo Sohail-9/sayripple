@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Live mode: one always-on realtime session (voice + screen) that acts
 through SayRipple line commands. See the Live mode section of the README."""
 

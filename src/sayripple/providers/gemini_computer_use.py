@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Google Gemini Computer Use provider (`streamGenerateContent` SSE over httpx).
 
 Calls a Gemini computer-use model (default `gemini-4-neon`) with the native

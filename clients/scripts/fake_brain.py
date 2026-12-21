@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The real brain with the scripted fake model, for client tests.
 
 Listens on a free loopback port, prints `PORT <n>`, and serves until stdin

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """MCP status polling across an app reconnect (public #1039) and a brain
 process restart (public #1159).
 

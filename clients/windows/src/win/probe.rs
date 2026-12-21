@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Process identity (OpenProcess plus GetProcessTimes) and the top-level
 //! window list (EnumWindows, visible, not cloaked). The decisions are in
 //! [`crate::winlist`]; this only reads the raw values.

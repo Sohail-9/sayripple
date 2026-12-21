@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Speech model commands report storage failures over the app's line protocol."""
 
 import signal

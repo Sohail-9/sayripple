@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows doctor probes the input format used by --voice without opening the mic."""
 
 import sys

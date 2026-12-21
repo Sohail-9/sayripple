@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """#544: every push-to-talk error fits the app's 40-character overlay, whole.
 
 The Mac overlay shows an `audio` error's message only when it fits

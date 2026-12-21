@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Background mode: a refused first step is feedback, not the end of the task.
 
 Reported from the public repo: in Background mode (the app's default) the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """OpenRouter models whose reasoning cannot be turned off.
 
 gemini-3.5-flash-lite, gemini-3.8-flash and the Gemini 4 models answer HTTP 400

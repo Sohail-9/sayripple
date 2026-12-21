@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! One client session with the brain: send frames and element tables, run the
 //! brain's commands through the mode gate, answer confirmations and queries.
 //!

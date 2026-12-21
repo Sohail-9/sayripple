@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The user-input monitor: WH_KEYBOARD_LL and WH_MOUSE_LL on a thread of its
 //! own with a message loop. Every event is passed on (CallNextHookEx); a copy
 //! goes to the session through a channel, via [`crate::hooks`]. Esc twice

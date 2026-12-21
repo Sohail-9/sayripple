@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The brain side of the protocol against `protocol/sayripple-protocol.v1.json`:
 //! every client-to-brain example decodes through `ClientEvent::decode` (for
 //! each of its events) and round-trips, each received type accepts an object

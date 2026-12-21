@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The AT-SPI bus over zbus (Linux only): the registry's applications, the
 //! pid behind each connection, and per-object Accessible, Component, Text,
 //! Action and EditableText calls. The walk rules live in `atspi`.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Voice pipeline: audio chunks -> VAD -> partial + final STT ->
 `addressed_to_agent` decision -> utterance callbacks.
 

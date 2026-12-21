@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Top-level domains from the IANA root zone, for `open`: a bare name opens as
 an https link only when it ends in one of these.
 

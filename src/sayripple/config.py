@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Typed configuration from TOML + environment + CLI overrides.
 
 Lookup order (later wins): defaults, ~/.config/sayripple/config.toml,

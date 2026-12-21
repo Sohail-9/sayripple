@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// Per-app notes (public issue #143): instructions the model follows in one

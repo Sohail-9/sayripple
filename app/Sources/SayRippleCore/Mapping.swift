@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import Foundation
 
 /// A display in Quartz global points: origin at the main display's top-left,

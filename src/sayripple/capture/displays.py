@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Display enumeration and cursor position: Quartz on macOS, Win32 on Windows."""
 
 from __future__ import annotations

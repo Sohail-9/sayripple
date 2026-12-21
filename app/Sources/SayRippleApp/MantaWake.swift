@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import SayRippleCore
 import AppKit
 import AVFoundation

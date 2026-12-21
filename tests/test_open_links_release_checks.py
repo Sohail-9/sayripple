@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Release-lead checks for `open` links (#134, public #543).
 
 Only http, https and mailto may be opened. file, javascript, data, custom

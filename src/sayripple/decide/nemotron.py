@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """NVIDIA Nemotron 3.5 Decision on your own vLLM or SGLang server (`nemotron[:<model>]`).
 
 The same System One request as Jev (POST /systemone), with no key. The model

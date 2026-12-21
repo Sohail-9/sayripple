@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Scripted provider for tests and offline demos: streams canned text in
 small chunks with optional delays, like a real model."""
 

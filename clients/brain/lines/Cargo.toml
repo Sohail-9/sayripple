@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "sayripple-lines"
 description = "SayRipple brain command lines in Rust: the line grammar, key names, draw lines, element tables and input event plans, line for line with the Python brain"

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """OpenAI-compatible Chat Completions streaming: Ollama, LM Studio, vLLM, any
 server that speaks /v1/chat/completions. OpenRouter subclasses this."""
 

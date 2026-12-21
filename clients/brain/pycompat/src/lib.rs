@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! How Python's `str` and `re` read text, for the Rust brain.
 //!
 //! The Python brain stays the reference while it is rebuilt in Rust

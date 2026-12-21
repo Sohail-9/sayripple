@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! End to end on a real Windows desktop (the windows-latest runner): the real
 //! backends against the Win32 fixture app and the real brain with a scripted
 //! fake model. Private mode, background mode: the client reads the fixture's

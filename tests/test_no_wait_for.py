@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Nothing in the brain calls asyncio.wait_for. On Python 3.11 (supported,
 see requires-python) wait_for drops a cancel that lands in the same loop step
 as the awaited result. A planner turn the brain cancelled (an early done) then

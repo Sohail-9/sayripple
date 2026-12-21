@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Continuous change-gated capture loop on a background thread."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Captured pixels to the frame that is sent, pure: D3D11 readback rows to a
 //! packed BGRA image, the full-screen crop, the Private-mode composite (only
 //! the target's own window captures on black, nothing else), downscaling,

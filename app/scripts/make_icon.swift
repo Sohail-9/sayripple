@@ -1,4 +1,5 @@
 #!/usr/bin/env swift
+// SPDX-License-Identifier: MIT
 // Generate SayRipple's macOS AppIcon.icns from the Manta artwork.
 // Usage: swift app/scripts/make_icon.swift [output.icns]
 import AppKit

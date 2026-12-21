@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Drive in Private mode (one shared app): system shortcuts and screenshot
 chords are refused before they reach the client, with the rest of that turn.
 Posted to the system they would type into Spotlight or the app switcher, or

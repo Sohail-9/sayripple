@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Google Gemini Decision models on the Decisions API (`gemini-decision[:<model>]`).
 
 One POST /v1beta/decisions per shared observation, as documented at

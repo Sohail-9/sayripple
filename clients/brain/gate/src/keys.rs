@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Key names as the gate reads a client's report of held keys: port of
 //! `_reported_name` in `sayripple/server/dispatch.py`. The key tables and
 //! `normalize_key` are the line parser's (`sayripple_lines::keys`), and

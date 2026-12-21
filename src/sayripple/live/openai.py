@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """OpenAI Realtime backend for the always-on session (gpt-realtime-2.1).
 
 One persistent WebSocket with server VAD (barge-in cancels the reply), audio

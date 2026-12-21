@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The offline decider the safety gate falls back to when the remote one is slow or down."""
 
 import asyncio

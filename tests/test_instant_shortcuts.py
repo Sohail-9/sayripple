@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Local shortcuts (find bar, back, forward, reload, new tab, undo), English
 and Spanish: one key chord each, matched without a model, and still decided
 by the safety gate like any line a model writes. No TCP, model or real input."""

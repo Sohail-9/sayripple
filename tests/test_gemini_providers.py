@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Offline unit tests for Gemini Live and Gemini Computer Use providers.
 
 All HTTP and WebSocket traffic is mocked; no network access is used.

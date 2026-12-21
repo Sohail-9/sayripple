@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Key names (the brain's `press` grammar) to X keysyms, and pointer buttons
 //! to X button numbers and evdev codes. Pure, so it is tested on any OS.
 //!

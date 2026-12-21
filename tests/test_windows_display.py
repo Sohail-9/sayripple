@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Windows display/capture/doctor selection. Skipped on other platforms."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! The bundled brain (public #1213).
 //!
 //! The MSI puts the client in `bin\` (on PATH) and the brain's Python one
