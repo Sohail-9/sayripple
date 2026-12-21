@@ -5,6 +5,7 @@
 <p align="center"><strong>Talk to Manta. Watch it work on your Mac.</strong></p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
+  <a href="#choose-a-mode">Modes</a> ·
   <a href="#try-it">Examples</a> ·
   <a href="#what-gets-shared">Privacy</a> ·
   <a href="#development">Development</a> ·
@@ -19,7 +20,14 @@ SayRipple is a macOS menu bar app for working by voice or text. **Manta** is the
 
 **Preview 0.8 · Apple silicon · macOS 14 or later**
 
-**New in 0.8** · Say “Hey Manta” once, wait for **Listening**, then ask follow-up questions in English, Hindi or Hinglish. When the conversation goes quiet, Live disconnects and Manta returns to local standby. [Set up hands-free conversations](#hands-free-conversations).
+## Choose a mode
+
+| What you want to do | Where to start | What Manta can do |
+| --- | --- | --- |
+| See Manta swim across your desktop | [Floating companion](#floating-manta) | Follow your pointer locally with the microphone off. |
+| Launch an app by voice without an API key | [Local voice launcher](#local-voice-launcher) | Open Calculator or TextEdit after you explicitly start listening. |
+| Get help with a window | [Main app](#quick-start) | Point out controls, annotate or act within the selected control mode. |
+| Ask follow-up questions while sharing a screen | [Hands-free Live](#hands-free-conversations) | Stream audio and screen frames to a configured provider, then return to local standby after inactivity. |
 
 ## Quick start
 
@@ -59,25 +67,34 @@ Use **Annotate** to enable drawings, draft a highlight request, or clear marks. 
 
 ## Floating Manta
 
-Right-click the menu bar icon and choose **Float Manta**. Move your pointer to guide the ray and pause to let it hover. Clicks pass through to your apps. Choose **Hide floating Manta** to dismiss it. Reduce Motion disables the wing stroke and gliding.
+In the main app, right-click the menu bar icon and choose **Float Manta** if the pointer is hidden. Choose **Hide floating Manta** to dismiss it. Turn on **Follow my cursor when idle** if you want Manta to follow your mouse between actions.
 
-For just the desktop companion, launch the app executable with `--float-manta`. This mode uses the local pointer position without starting the AI engine, microphone or screen capture. Use the Manta menu to hide or quit.
+For the standalone companion, quit SayRipple and run this command with the app installed in Applications.
+
+```bash
+open -n /Applications/SayRipple.app --args --float-manta
+```
+
+Move your pointer and pause to see Manta glide, turn and hover. Clicks pass through to your apps. This mode runs without the AI engine, microphone or screen capture. Use the Manta menu to hide or quit.
 
 ### Voice and action targets
 
-In the main app, the swimming ray uses the same overlay and target coordinates as the computer-control executor. It can follow a pixel target, an accessibility element or a Guide annotation. Its nose marks the target. The user pointer remains independent in Guide. Drive can move the real pointer. The existing safety gate, input takeover and double Escape controls remain in the main session. The **Follow my cursor when idle** setting controls idle motion. Reduce Motion and Increase Contrast retain the compact pointer.
+During a task in the main app, Manta’s nose marks the target supplied by the executor. That target can be a screen coordinate, an accessibility element or a Guide annotation. In Guide, you make the clicks. In Drive, the app can move your pointer and you can take over. Reduce Motion and Increase Contrast use the compact pointer.
 
 ### Local voice launcher
 
-For a limited offline session, quit other SayRipple instances and run the following from Terminal with the app installed in Applications.
+Quit other SayRipple instances, then run the following from Terminal.
 
 ```bash
 open -n /Applications/SayRipple.app --args --local-voice
 ```
 
-The launcher starts idle with the microphone off. Choose **Manta → Listen for one command**, allow microphone and speech recognition, then say **Open Calculator** or **Open TextEdit**. The listener accepts only a complete command using on-device US English recognition. It closes after one utterance or 12 seconds. The Manta menu lets you listen again, stop, or quit. This separate launcher can bring those two system apps forward even without configuring Live. It sends no dictated text to a planner, posts no keyboard or mouse input and reads window bounds to point to the foreground app. Stop cancels the pending request. A partial, duplicate, failed or canceled recognition result cannot launch an app.
+1. The launcher starts idle with the microphone off. Choose **Manta → Listen for one command**.
+2. Allow Microphone and Speech Recognition when prompted. Wait for **Listening**.
+3. Say **“Open Calculator”** or **“Open TextEdit”** and pause. Manta checks the foreground window before confirming the result.
+4. Choose **Stop** to cancel a pending request or **Listen for one command** to try again.
 
-Use regular Live mode with a configured provider for general screen reasoning and conversational tasks.
+This mode uses on-device US English recognition. The microphone closes after one utterance or 12 seconds. Only a final, successful match can bring either app forward. The launcher reads window bounds locally and sends no dictated text to a planner. It has no general mouse or keyboard control. For broader tasks, use the main app.
 
 ## Hey Manta
 
@@ -137,6 +154,8 @@ The Swift client captures the selected screen area, handles audio and draws Mant
 | --- | --- |
 | Menu bar, settings and onboarding | [FreefallApp](app/Sources/FreefallApp) |
 | Cursor, voice and screen overlays | [FreefallClient](app/Sources/FreefallClient/UI) |
+| Local command handling and tests | [LocalVoice.swift](app/Sources/FreefallApp/LocalVoice.swift) · [LocalVoiceTests.swift](app/Tests/FreefallAppTests/LocalVoiceTests.swift) |
+| Neural wake filter and measurements | [MantaKeyword.swift](app/Sources/FreefallCore/MantaKeyword.swift) · [Benchmarks](scripts/wake/README.md) |
 | Planner and Live sessions | [brain](src/freefall/brain) · [live](src/freefall/live) |
 | Action checks and execution | [safety](src/freefall/safety) · [executor](app/Sources/FreefallClient/Executor.swift) |
 | Message formats | [Protocol](protocol/README.md) |
@@ -144,10 +163,10 @@ The Swift client captures the selected screen area, handles audio and draws Mant
 Run focused tests from the repository root. The Python command uses a virtual environment with the project's development dependencies.
 
 ```bash
-bash app/scripts/test.sh --filter 'Manta|Onboarding|Flight|LiveProtocol'
+bash app/scripts/test.sh --filter 'LocalVoice|Manta|Onboarding|Flight|LiveProtocol'
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/python -m pytest tests/test_live.py tests/test_guide.py
+.venv/bin/python -m pytest tests/test_live.py tests/test_guide.py tests/test_manta_conversation.py
 ```
 
 ## Credits
