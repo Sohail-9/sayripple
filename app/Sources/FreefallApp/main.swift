@@ -19,6 +19,7 @@ import SwiftUI
 //                                     and dark); needs no visible screen
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+    let floating = MainActor.assumeIsolated { FloatingManta() }
     let state = AppState.shared
     var statusItem: NSStatusItem?
     let popover = NSPopover()
@@ -383,6 +384,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             }
             m.addItem(.separator())
         }
+        let floatItem = NSMenuItem(title:MainActor.assumeIsolated { floating.visible } ? "Hide floating Manta" : "Float Manta",
+                                   action:#selector(FloatingManta.switchMode), keyEquivalent:"")
+        floatItem.target = floating
+        m.addItem(floatItem)
         let settings = NSMenuItem(title: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
         settings.target = self
         m.addItem(settings)
@@ -528,6 +533,11 @@ let argv = CommandLine.arguments
 let app = NSApplication.shared
 if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
     exit(MainActor.assumeIsolated { OnboardingRender.run(to: argv[i + 1]) } ? 0 : 1)
+} else if argv.contains("--float-manta") {
+    let floating = MainActor.assumeIsolated { FloatingManta() }
+    app.delegate = floating
+    app.setActivationPolicy(.accessory)
+    withExtendedLifetime(floating) { app.run() }
 } else if let i = argv.firstIndex(of: "--shot"), i + 1 < argv.count {
     Shots.run(name: argv[i + 1], argv: argv)
 } else if let i = argv.firstIndex(of: "--self-test"), i + 1 < argv.count {
