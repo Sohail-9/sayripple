@@ -57,6 +57,12 @@ The script downloads the pinned Python runtime and dependencies and creates `bui
 
 Use **Annotate** to enable drawings, draft a highlight request, or clear marks. The images above show the built-in practice interface. Results in other apps depend on the selected model and the controls the app exposes.
 
+## Floating Manta
+
+Right-click the menu bar icon and choose **Float Manta**. Move your pointer to guide the ray and pause to let it hover. Clicks pass through to your apps. Choose **Hide floating Manta** to dismiss it. Reduce Motion disables the wing stroke and gliding.
+
+For just the desktop companion, launch the app executable with `--float-manta`. This mode uses the local pointer position without starting the AI engine, microphone or screen capture. Use the Manta menu to hide or quit.
+
 ## Hey Manta
 
 ### One command
