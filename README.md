@@ -63,6 +63,22 @@ Right-click the menu bar icon and choose **Float Manta**. Move your pointer to g
 
 For just the desktop companion, launch the app executable with `--float-manta`. This mode uses the local pointer position without starting the AI engine, microphone or screen capture. Use the Manta menu to hide or quit.
 
+### Voice and action targets
+
+In the main app, the swimming ray uses the same overlay and target coordinates as the computer-control executor. It can follow a pixel target, an accessibility element or a Guide annotation. Its nose marks the target. The user pointer remains independent in Guide. Drive can move the real pointer. The existing safety gate, input takeover and double Escape controls remain in the main session. The **Follow my cursor when idle** setting controls idle motion. Reduce Motion and Increase Contrast retain the compact pointer.
+
+### Local voice launcher
+
+For a limited offline session, quit other SayRipple instances and run the following from Terminal with the app installed in Applications.
+
+```bash
+open -n /Applications/SayRipple.app --args --local-voice
+```
+
+The launcher starts idle with the microphone off. Choose **Manta → Listen for one command**, allow microphone and speech recognition, then say **Open Calculator** or **Open TextEdit**. The listener accepts only a complete command using on-device US English recognition. It closes after one utterance or 12 seconds. The Manta menu lets you listen again, stop, or quit. This separate launcher can bring those two system apps forward even without configuring Live. It sends no dictated text to a planner, posts no keyboard or mouse input and reads window bounds to point to the foreground app. Stop cancels the pending request. A partial, duplicate, failed or canceled recognition result cannot launch an app.
+
+Use regular Live mode with a configured provider for general screen reasoning and conversational tasks.
+
 ## Hey Manta
 
 ### One command
