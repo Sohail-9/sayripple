@@ -37,10 +37,6 @@ Anyone who says the phrase may start sharing your screen and microphone. Use the
 4. Choose Background for actual actions. Try Calculator with “Click seven”. Drive allows foreground input. Press Escape twice within one second to stop. Verify the outcome yourself. Confirmations can miss sensitive actions.
 5. Turn off Live when finished. Quit from the menu bar.
 
-## Source
+## Development
 
-This preview forks walidboulanouar/freefall at 67d375713405aab12cea4bc5eadab121d822af71. See LICENSE. The client and engine derive from Freefall. The new app icon, voice meter, interactive welcome, pointer styling and annotation controls are SayRipple additions. SayRipple adds a provider selector, sharing scope in the Live panel, separate app identity and storage, dry-run initial mode and disables the upstream app update menu. Upstream docs and internal names remain in the source.
-
-For a fresh Mac build, install Swift 6.3 command line tools and Python 3.13, then run `bash build-sayripple.sh` from this directory. The script downloads the pinned dependencies and produces build/SayRipple-Mac.zip. The upstream Makefile targets Freefall. Use the SayRipple script instead.
-
-The shared Manta shape lives in app/Sources/FreefallClient/UI/Manta.swift. To refresh the included app icon after changing the shape, run the built FreefallApp executable with --render-onboarding "$PWD/build/manta" from the repository root, then run bash app/scripts/manta-icon.sh and rebuild. The older drift-icon.swift is for the previous bars design.
+See the [repository guide](README.md#development) for build and test instructions and the [notices](NOTICE.md) for licensing.

@@ -1,17 +1,17 @@
 import asyncio
 from unittest.mock import patch
 
-from freefall.act.ax import AXElement
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.brain import Brain, BrainConfig, timing_table
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.types import DisplayGeometry, Frame
+from sayripple.act.ax import AXElement
+from sayripple.act.executor import Executor
+from sayripple.act.quartz import DryRunBackend
+from sayripple.brain import Brain, BrainConfig, timing_table
+from sayripple.capture.ring import FrameRing
+from sayripple.clock import SessionClock
+from sayripple.decide.fake import FakeDecider
+from sayripple.providers.fake import FakeProvider
+from sayripple.safety.gate import SafetyGate
+from sayripple.safety.killswitch import KillSwitch
+from sayripple.types import DisplayGeometry, Frame
 
 DISPLAY = DisplayGeometry(1, 0, 0, 1512, 982, 2.0)
 
@@ -305,7 +305,7 @@ def test_step_done_timeout_does_not_report_success_or_repeat_an_action():
 
 
 def test_missing_step_done_probability_is_unverified():
-    from freefall.decide.base import Answer
+    from sayripple.decide.base import Answer
 
     class NoProbability(FakeDecider):
         async def decide(self, questions, **kwargs):

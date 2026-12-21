@@ -1,5 +1,5 @@
 // swift-tools-version: 6.0
-// Freefall macOS client. Builds with Command Line Tools only (no Xcode):
+// SayRipple macOS client. Builds with Command Line Tools only (no Xcode):
 //   swift build && swift test
 import Foundation
 import PackageDescription
@@ -37,22 +37,22 @@ let testSwift: [SwiftSetting] = v5 + (hasCLTTesting
 let testLink: [LinkerSetting] = hasCLTTesting ? [.unsafeFlags(["-F", cltFrameworks, "-Xlinker", "-rpath", "-Xlinker", cltFrameworks])] : []
 
 let package = Package(
-    name: "Freefall",
+    name: "SayRipple",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "FreefallCore", targets: ["FreefallCore"]),
-        .library(name: "FreefallClient", targets: ["FreefallClient"]),
-        .executable(name: "FreefallApp", targets: ["FreefallApp"]),
-        .executable(name: "freefall-client", targets: ["freefall-client"]),
+        .library(name: "SayRippleCore", targets: ["SayRippleCore"]),
+        .library(name: "SayRippleClient", targets: ["SayRippleClient"]),
+        .executable(name: "SayRippleApp", targets: ["SayRippleApp"]),
+        .executable(name: "sayripple-client", targets: ["sayripple-client"]),
         .executable(name: "FixtureApp", targets: ["FixtureApp"]),
     ],
     targets: [
         // Pure Foundation: protocol, parser, mapping, event planning, kill switch.
-        .target(name: "FreefallCore", swiftSettings: v5),
+        .target(name: "SayRippleCore", swiftSettings: v5),
         // macOS frameworks: capture, audio, executor, input tap, overlay, session.
         .target(
-            name: "FreefallClient",
-            dependencies: ["FreefallCore"],
+            name: "SayRippleClient",
+            dependencies: ["SayRippleCore"],
             swiftSettings: v5,
             linkerSettings: [
                 .linkedFramework("ScreenCaptureKit"),
@@ -67,17 +67,17 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "FreefallApp",
-            dependencies: ["FreefallCore", "FreefallClient"],
+            name: "SayRippleApp",
+            dependencies: ["SayRippleCore", "SayRippleClient"],
             swiftSettings: v5,
             linkerSettings: [.linkedFramework("Carbon"), .linkedFramework("Security")]
         ),
-        .executableTarget(name: "freefall-client", dependencies: ["FreefallCore", "FreefallClient"], swiftSettings: v5),
+        .executableTarget(name: "sayripple-client", dependencies: ["SayRippleCore", "SayRippleClient"], swiftSettings: v5),
         .executableTarget(name: "FixtureApp", swiftSettings: v5),
-        .testTarget(name: "FreefallAppTests", dependencies: ["FreefallApp"], swiftSettings: testSwift, linkerSettings: testLink),
-        .testTarget(name: "FreefallCoreTests", dependencies: ["FreefallCore"], swiftSettings: testSwift, linkerSettings: testLink),
+        .testTarget(name: "SayRippleAppTests", dependencies: ["SayRippleApp"], swiftSettings: testSwift, linkerSettings: testLink),
+        .testTarget(name: "SayRippleCoreTests", dependencies: ["SayRippleCore"], swiftSettings: testSwift, linkerSettings: testLink),
         .testTarget(
-            name: "FreefallClientTests", dependencies: ["FreefallCore", "FreefallClient"],
+            name: "SayRippleClientTests", dependencies: ["SayRippleCore", "SayRippleClient"],
             swiftSettings: testSwift, linkerSettings: testLink),
     ]
 )

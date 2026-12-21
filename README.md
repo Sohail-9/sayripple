@@ -148,16 +148,20 @@ Upgrading from Drift? Quit the old app first. SayRipple keeps the original bundl
 
 ## Development
 
+The Mac targets are `SayRippleApp`, `SayRippleClient` and `SayRippleCore`. The engine imports as `sayripple` and the CLI runs as `sayripple`. Reinstall editable Python environments and rebuild clients together after upgrading. The client and engine use the same versioned [session protocol](protocol/sayripple-protocol.v1.json).
+
+For manual CLI setups, use `~/.config/sayripple/config.toml` or `sayripple.toml` in the working directory and the `SAYRIPPLE_` prefix for app-specific environment variables. Provider keys keep their existing names. The desktop app retains the existing Keychain service and bundle ID.
+
 The Swift client captures the selected screen area, handles audio and draws Manta. A local WebSocket carries events and media to a Python engine. The engine routes requests to local shortcuts or model providers. Action checks run before the client posts input.
 
 | Component | Source |
 | --- | --- |
-| Menu bar, settings and onboarding | [FreefallApp](app/Sources/FreefallApp) |
-| Cursor, voice and screen overlays | [FreefallClient](app/Sources/FreefallClient/UI) |
-| Local command handling and tests | [LocalVoice.swift](app/Sources/FreefallApp/LocalVoice.swift) · [LocalVoiceTests.swift](app/Tests/FreefallAppTests/LocalVoiceTests.swift) |
-| Neural wake filter and measurements | [MantaKeyword.swift](app/Sources/FreefallCore/MantaKeyword.swift) · [Benchmarks](scripts/wake/README.md) |
-| Planner and Live sessions | [brain](src/freefall/brain) · [live](src/freefall/live) |
-| Action checks and execution | [safety](src/freefall/safety) · [executor](app/Sources/FreefallClient/Executor.swift) |
+| Menu bar, settings and onboarding | [SayRippleApp](app/Sources/SayRippleApp) |
+| Cursor, voice and screen overlays | [SayRippleClient](app/Sources/SayRippleClient/UI) |
+| Local command handling and tests | [LocalVoice.swift](app/Sources/SayRippleApp/LocalVoice.swift) · [LocalVoiceTests.swift](app/Tests/SayRippleAppTests/LocalVoiceTests.swift) |
+| Neural wake filter and measurements | [MantaKeyword.swift](app/Sources/SayRippleCore/MantaKeyword.swift) · [Benchmarks](scripts/wake/README.md) |
+| Planner and Live sessions | [brain](src/sayripple/brain) · [live](src/sayripple/live) |
+| Action checks and execution | [safety](src/sayripple/safety) · [executor](app/Sources/SayRippleClient/Executor.swift) |
 | Message formats | [Protocol](protocol/README.md) |
 
 Run focused tests from the repository root. The Python command uses a virtual environment with the project's development dependencies.
@@ -169,6 +173,10 @@ python3.13 -m venv .venv
 .venv/bin/python -m pytest tests/test_live.py tests/test_guide.py tests/test_manta_conversation.py
 ```
 
-## Credits
+## License
 
-SayRipple is a macOS fork of [Freefall](https://github.com/walidboulanouar/freefall/tree/67d375713405aab12cea4bc5eadab121d822af71). Thank you to the Freefall contributors for the desktop client, voice infrastructure and computer-control engine. The [MIT license](LICENSE) and [upstream README](FREEFALL.md) are included. Upstream build targets, benchmarks and platform support describe Freefall. Use the SayRipple build script above for this preview.
+See the [MIT license](LICENSE) and [third-party notices](NOTICE.md).
+
+## License
+
+See the [MIT license](LICENSE) and [third-party notices](NOTICE.md).
