@@ -61,7 +61,7 @@ struct DisclosureView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 DropMark(size: 28)
-                Text("Before Drift starts").font(T.title).foregroundStyle(P.ink)
+                Text("Before SayRipple starts").font(T.title).foregroundStyle(P.ink)
             }
             .padding(.bottom, 14)
             ShareConsent(state: state, accepted: done)

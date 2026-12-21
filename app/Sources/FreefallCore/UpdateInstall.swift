@@ -75,11 +75,11 @@ public enum UpdateInstall {
         case refuse(String)
     }
 
-    public static let adhocNote = "This build is not notarized. Drift checked the signed update manifest and the "
+    public static let adhocNote = "This build is not notarized. SayRipple checked the signed update manifest and the "
         + "download's SHA-256 instead. After the restart, macOS will ask you to allow Screen Recording, "
         + "Accessibility and Microphone again."
 
-    public static let runningBroken = "Your installed Drift's signature does not verify; reinstall from the releases page."
+    public static let runningBroken = "Your installed SayRipple's signature does not verify; reinstall from the releases page."
 
     /// The rule: a running Developer ID build accepts only the same team ID,
     /// and the signed manifest must name that team too. A running ad-hoc build
@@ -197,10 +197,10 @@ public final class UpdateInstaller {
     }
 
     public var updatesDir: URL { profile.appendingPathComponent("Updates") }
-    public var previousApp: URL { profile.appendingPathComponent("Drift-previous.app") }
+    public var previousApp: URL { profile.appendingPathComponent("SayRipple-previous.app") }
     public var stateURL: URL { profile.appendingPathComponent("update-state.json") }
     public static func stagedApp(next running: URL) -> URL {
-        running.deletingLastPathComponent().appendingPathComponent(".Drift-update.app")
+        running.deletingLastPathComponent().appendingPathComponent(".SayRipple-update.app")
     }
 
     public struct Staged: Equatable {
@@ -250,7 +250,7 @@ public final class UpdateInstaller {
             throw f
         } catch {
             try? fm.removeItem(at: staged)
-            throw UpdateInstall.Failure("Could not copy the new version next to Drift: \(error.localizedDescription)")
+            throw UpdateInstall.Failure("Could not copy the new version next to SayRipple: \(error.localizedDescription)")
         }
         do {
             try check(staged: staged, runningApp: runningApp, expectedVersion: expectedVersion,
@@ -269,7 +269,7 @@ public final class UpdateInstaller {
     func check(staged: URL, runningApp: URL, expectedVersion: String, manifestTeamID: String?) throws {
         let new = Self.bundleInfo(staged), old = Self.bundleInfo(runningApp)
         guard let id = new.id, id == old.id else {
-            throw UpdateInstall.Failure("The downloaded app is not Drift (\(new.id ?? "no bundle id")), so it was not installed.")
+            throw UpdateInstall.Failure("The downloaded app is not SayRipple (\(new.id ?? "no bundle id")), so it was not installed.")
         }
         guard new.version == expectedVersion else {
             throw UpdateInstall.Failure("The downloaded app is version \(new.version ?? "?"), not \(expectedVersion), so it was not installed.")
@@ -316,14 +316,14 @@ public final class UpdateInstaller {
         try check(staged: staged.app, runningApp: runningApp, expectedVersion: staged.version,
                   manifestTeamID: staged.manifestTeamID)
         if fm.fileExists(atPath: previousApp.path) { try fm.removeItem(at: previousApp) }
-        let backupName = ".Drift-previous.app"
+        let backupName = ".SayRipple-previous.app"
         let backup = runningApp.deletingLastPathComponent().appendingPathComponent(backupName)
         if fm.fileExists(atPath: backup.path) { try fm.removeItem(at: backup) }
         do {
             _ = try fm.replaceItemAt(runningApp, withItemAt: staged.app, backupItemName: backupName,
                                      options: [.withoutDeletingBackupItem])
         } catch {
-            throw UpdateInstall.Failure("Could not replace Drift (\(error.localizedDescription)). Nothing was changed.")
+            throw UpdateInstall.Failure("Could not replace SayRipple (\(error.localizedDescription)). Nothing was changed.")
         }
         if fm.fileExists(atPath: backup.path) { try fm.moveItem(at: backup, to: previousApp) }
         let state = UpdateInstall.State(fromVersion: fromVersion, toVersion: staged.version, appPath: runningApp.path,

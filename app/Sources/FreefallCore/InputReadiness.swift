@@ -65,10 +65,10 @@ public enum InputReadiness {
     static let settings = "System Settings > Privacy & Security"
 
     public static func screenRecording() -> Problem {
-        Problem(id: "screen-recording", short: "Allow Screen Recording for Drift",
-                full: "Drift cannot see the screen: Screen Recording is off for Drift. Open \(settings) > "
-                    + "Screen & System Audio Recording, turn on Drift (not your terminal), then quit and reopen Drift. "
-                    + "If it is already on, remove Drift with - and add this copy with +.")
+        Problem(id: "screen-recording", short: "Allow Screen Recording for SayRipple",
+                full: "SayRipple cannot see the screen: Screen Recording is off for SayRipple. Open \(settings) > "
+                    + "Screen & System Audio Recording, turn on SayRipple (not your terminal), then quit and reopen SayRipple. "
+                    + "If it is already on, remove SayRipple with - and add this copy with +.")
     }
 
     /// Settings note for a switch that is on in System Settings but does not
@@ -79,17 +79,17 @@ public enum InputReadiness {
         if !p.screenRecordingWorks { off.append("Screen Recording") }
         if !p.accessibility { off.append(controlName) }
         guard !off.isEmpty else { return nil }
-        return "Already on for Drift in System Settings? macOS can keep the entry of an older copy after an "
-            + "update or a rebuild. In \(off.joined(separator: " and ")), select Drift, remove it with -, "
-            + "add this copy with +, then quit and reopen Drift."
+        return "Already on for SayRipple in System Settings? macOS can keep the entry of an older copy after an "
+            + "update or a rebuild. In \(off.joined(separator: " and ")), select SayRipple, remove it with -, "
+            + "add this copy with +, then quit and reopen SayRipple."
     }
 
     public static func accessibility(controlName: String = ControlPermission.name()) -> Problem {
         Problem(id: "accessibility",
-                short: controlName == "Accessibility" ? "Allow Accessibility for Drift" : "Allow Drift in Protection Override",
-                full: "Drift cannot read or use other apps: \(controlName) is off for Drift, so no screen is sent "
-                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on Drift "
-                    + "(not your terminal). If it is already on, turn it off and on again, or remove Drift with - "
+                short: controlName == "Accessibility" ? "Allow Accessibility for SayRipple" : "Allow SayRipple in Protection Override",
+                full: "SayRipple cannot read or use other apps: \(controlName) is off for SayRipple, so no screen is sent "
+                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on SayRipple "
+                    + "(not your terminal). If it is already on, turn it off and on again, or remove SayRipple with - "
                     + "and add this copy with +.")
     }
 
@@ -98,12 +98,12 @@ public enum InputReadiness {
         case .allowed, .notAsked:
             return nil  // not asked yet: starting the mic asks macOS
         case .denied:
-            return Problem(id: "microphone", short: "Allow the microphone for Drift",
-                           full: "Drift cannot hear you: the microphone is off for Drift. Open \(settings) > "
-                               + "Microphone and turn on Drift, or type your request instead.")
+            return Problem(id: "microphone", short: "Allow the microphone for SayRipple",
+                           full: "SayRipple cannot hear you: the microphone is off for SayRipple. Open \(settings) > "
+                               + "Microphone and turn on SayRipple, or type your request instead.")
         case .restricted:
             return Problem(id: "microphone", short: "The microphone is blocked here",
-                           full: "Drift cannot hear you: the microphone is restricted on this Mac (by a profile "
+                           full: "SayRipple cannot hear you: the microphone is restricted on this Mac (by a profile "
                                + "or Screen Time). Type your request instead.")
         }
     }

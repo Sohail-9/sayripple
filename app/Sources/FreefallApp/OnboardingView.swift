@@ -61,7 +61,7 @@ struct OnboardingView: View {
     @ViewState private var entered = false
     var body: some View {
         if !entered && !isStatic && flow.step == .agent && !state.defaults.bool(forKey:"drift.intro.seen") {
-            DriftWelcome {
+            SayRippleWelcome {
                 state.defaults.set(true,forKey:"drift.intro.seen")
                 entered = true
             }.ignoresSafeArea()
@@ -204,12 +204,12 @@ struct OnboardingView: View {
         }
     }
 
-    /// "Drift" and the three steps, as pills. The step in progress is
+    /// "SayRipple" and the three steps, as pills. The step in progress is
     /// filled; finished ones carry a check (never colour alone).
     var topBar: some View {
         HStack(spacing: 12) {
-            DriftMark(size:26)
-            Text("Drift").font(.system(.title3, weight: .bold)).foregroundStyle(OB.ink)
+            SayRippleMark(size:26)
+            Text("SayRipple").font(.system(.title3, weight: .bold)).foregroundStyle(OB.ink)
                 .accessibilityHidden(true)
             Spacer()
             HStack(spacing: 2) {
@@ -306,13 +306,13 @@ struct OnboardingView: View {
 
     var copy: Copy {
         switch flow.step {
-        case .agent: return Copy(title: "Choose a model for Drift", subtitle: "It plans every step. Use an account already on this Mac, or set one up.")
+        case .agent: return Copy(title: "Choose a model for SayRipple", subtitle: "It plans every step. Use an account already on this Mac, or set one up.")
         case .share: return Copy(title: "Review what you share", subtitle: "Nothing leaves your Mac until you agree.")
         case .permissions:
             return grantedCount == 3
-                ? Copy(title: "All allowed", subtitle: "Drift can see, hear and act. Nothing more to do here.")
-                : Copy(title: "Let Drift see, hear and act", subtitle: "Allowed ones fold away. Each button opens the right page in System Settings.")
-        case .voice: return Copy(title: "Choose how Drift hears you", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
+                ? Copy(title: "All allowed", subtitle: "SayRipple can see, hear and act. Nothing more to do here.")
+                : Copy(title: "Let SayRipple see, hear and act", subtitle: "Allowed ones fold away. Each button opens the right page in System Settings.")
+        case .voice: return Copy(title: "Choose how SayRipple hears you", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
         case .practice: return Copy(title: "Try it safely", subtitle: "Practice in a sample app without changing anything on your Mac.")
         }
     }
@@ -471,7 +471,7 @@ struct OnboardingView: View {
             .buttonStyle(current ? AnyButtonStyle(OBPrimaryButton()) : AnyButtonStyle(OBSecondaryButton()))
             .disabled(isMic && mic.requesting)
             .obControl(button == "Allow" ? "Allow \(p.name)" : "Open System Settings for \(p.name)",
-                       hint: button == "Allow" ? "macOS asks you once" : "Opens Privacy & Security > \(p.name). Turn on Drift there.")
+                       hint: button == "Allow" ? "macOS asks you once" : "Opens Privacy & Security > \(p.name). Turn on SayRipple there.")
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 14).fill(current ? OB.cardOn : OB.card))
@@ -480,7 +480,7 @@ struct OnboardingView: View {
 
     var micNote: String? {
         switch mic.status {
-        case .denied: return "Turn on Drift in Privacy & Security > Microphone."
+        case .denied: return "Turn on SayRipple in Privacy & Security > Microphone."
         case .restricted: return "Your Mac restricts microphone access."
         default: return nil
         }
@@ -497,7 +497,7 @@ struct OnboardingView: View {
                 .buttonStyle(OBSecondaryButton())
                 .disabled(guide.running)
                 .obControl(guide == .idle ? "Show me" : "Run again",
-                           hint: "Drift searches a practice directory in the picture above. Nothing on your Mac is touched.")
+                           hint: "SayRipple searches a practice directory in the picture above. Nothing on your Mac is touched.")
                 Text(guide.caption).font(.system(.body, weight: .medium)).foregroundStyle(OB.ink2)
                     .obLabel("Practice: \(guide.caption)")
             }
@@ -508,7 +508,7 @@ struct OnboardingView: View {
                 .buttonStyle(OBTextButton(accent: true))
                 .disabled(!flow.maySend(facts) || state.demo == .running)
                 .obControl(hasKey ? "Try a dry run on your own screen" : "Try \(AppState.instantDemoText) on your screen",
-                           hint: "Dry run: Drift looks and plans on your real screen, and clicks nothing. Uses the model you picked.")
+                           hint: "Dry run: SayRipple looks and plans on your real screen, and clicks nothing. Uses the model you picked.")
                 if let line = demoLine { Text(line).font(.callout).foregroundStyle(OB.ink2).lineLimit(2) }
             }
             HStack(spacing: 12) {
@@ -527,12 +527,12 @@ struct OnboardingView: View {
                             : "Asking first is off. Turn it on in Settings > Safety.")
             }
             VStack(spacing: 10) {
-                OBSwitch(title: "Open Drift at login", detail: launchNote,
+                OBSwitch(title: "Open SayRipple at login", detail: launchNote,
                          isOn: Binding(get: { launchAtLogin }, set: { on in
                              state.loginItem.set(on)
                              launchAtLogin = state.loginItem.isOn
                              launchNote = state.loginItem.note
-                         }), hint: "Starts Drift when you log in")
+                         }), hint: "Starts SayRipple when you log in")
                 OBSwitch(title: "Remember my recent tasks", detail: "Kept on this Mac. A short summary goes with each request.",
                          isOn: $state.companion.memoryEnabled, hint: "Memory of your recent tasks and stated preferences")
             }
@@ -557,11 +557,11 @@ struct OnboardingView: View {
     /// Only a shortcut that works on this Mac is offered; a clash is said plainly.
     var openLine: some View {
         let open = state.workingOpenShortcut
-        let fallback = "Open Drift any time from its menu-bar icon, or open the app again from Finder."
+        let fallback = "Open SayRipple any time from its menu-bar icon, or open the app again from Finder."
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
                 if let open { OBKeycap(text: open.display) }
-                Text(open == nil ? fallback : "opens Drift from any app, even when its menu-bar icon is hidden.")
+                Text(open == nil ? fallback : "opens SayRipple from any app, even when its menu-bar icon is hidden.")
                     .font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -572,7 +572,7 @@ struct OnboardingView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .obLabel((open.map { "Press \($0.words) to open Drift from any app, even when its menu-bar icon is hidden." }
+        .obLabel((open.map { "Press \($0.words) to open SayRipple from any app, even when its menu-bar icon is hidden." }
                   ?? fallback) + (state.openShortcutNote.map { " " + $0 } ?? ""))
     }
 

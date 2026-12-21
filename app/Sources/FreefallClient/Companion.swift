@@ -115,8 +115,8 @@ public final class LaunchAtLogin {
     public var note: String? {
         if let lastError { return lastError }
         switch service.state {
-        case .needsApproval: return "Approve Drift in System Settings > General > Login Items."
-        case .unavailable: return "Available once Drift runs as an app from its bundle."
+        case .needsApproval: return "Approve SayRipple in System Settings > General > Login Items."
+        case .unavailable: return "Available once SayRipple runs as an app from its bundle."
         default: return nil
         }
     }
