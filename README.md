@@ -80,6 +80,10 @@ This opt-in feature uses Apple's on-device US English speech recognition. Wake a
 
 **Anyone nearby can trigger sharing.** Standby keeps the microphone open locally. A speech detector selects short clips for Apple’s on-device US English recognizer. A matching phrase starts sharing microphone audio and screen frames with the configured providers. Language support and interruption timing depend on the provider.
 
+### Neural Hey Manta filter (preview)
+
+With listening off, open **Settings → Voice → Neural Hey Manta filter (preview)**. This optional on-device network screens isolated wake phrases before Apple verifies them. It applies to hands-free Live and local trials. One-shot commands are unchanged. The filter starts off because it missed three of 12 held-out synthetic targets and the USB microphone test produced no detections. [Read the measurements and reproduce the tests](scripts/wake/README.md).
+
 ### Check wake accuracy on your Mac
 
 With Live and wake listening off, open **Settings → Voice → Local wake benchmark**. Alternate **Test Hey Manta** with **Test another phrase** using near matches like “Hey Amanda.” Compare misses, false wakes and median and 95th-percentile delays in quiet and noisy rooms. Trials pause screen sharing and never start Live. Connection time is shown separately after a real activation.
