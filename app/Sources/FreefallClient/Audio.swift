@@ -148,6 +148,9 @@ public protocol MicrophoneStreaming: AnyObject {
 /// prompt for permission); nothing starts it until the user holds the talk key.
 public final class MicStreamer: MicrophoneStreaming {
     let engine = AVAudioEngine()
+    public var echoControl = false
+    public private(set) var echoActive = false
+    public private(set) var output: VoicePlayer?
     var converter: PCMConverter?
     var chunker = PCMChunker()
     public var onChunk: ((Data) -> Void)?
@@ -168,7 +171,20 @@ public final class MicStreamer: MicrophoneStreaming {
             _ = AudioUnitSetProperty(unit, kAudioOutputUnitProperty_CurrentDevice, kAudioUnitScope_Global, 0,
                                      &id, UInt32(MemoryLayout<UInt32>.size))
         }
-        let fmt = Self.tapFormat(hardware: input.inputFormat(forBus: 0), node: input.outputFormat(forBus: 0))
+        // VoiceProcessingIO needs the speaker reference in the same graph.
+        if input.isVoiceProcessingEnabled != echoControl {
+            do { try input.setVoiceProcessingEnabled(echoControl) }
+            catch { if !echoControl { throw error } }
+        }
+        echoActive = input.isVoiceProcessingEnabled
+        if echoActive { input.isVoiceProcessingBypassed = false }
+        let fmt = echoActive ? input.outputFormat(forBus:0) : Self.tapFormat(hardware: input.inputFormat(forBus: 0), node: input.outputFormat(forBus: 0))
+        guard fmt.sampleRate > 0, fmt.channelCount > 0 else { throw CocoaError(.featureUnsupported) }
+        if echoActive {
+            let player = VoicePlayer(engine:engine)
+            player.attach()
+            output = player
+        }
         converter = PCMConverter(from: fmt)
         input.installTap(onBus: 0, bufferSize: 1024, format: fmt) { [weak self] buf, _ in self?.handle(buf) }
         do {
@@ -176,6 +192,7 @@ public final class MicStreamer: MicrophoneStreaming {
         } catch {
             // Left in place, this tap makes the next start install a second
             // one on bus 0, and AVAudioEngine raises an uncaught exception.
+            output?.stop(); output = nil
             input.removeTap(onBus: 0)
             throw error
         }
@@ -195,6 +212,7 @@ public final class MicStreamer: MicrophoneStreaming {
     public func stop() {
         guard running else { return }
         engine.inputNode.removeTap(onBus: 0)
+        output?.stop(); output = nil
         engine.stop()
         running = false
         if let tail = chunker.flush() { onChunk?(tail) }

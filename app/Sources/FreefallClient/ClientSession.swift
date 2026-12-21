@@ -106,6 +106,8 @@ public struct SessionEvents {
     public var frame: (CapturedFrame) -> Void = { _ in }
     public var liveState: (LiveState) -> Void = { _ in }
     public var liveTranscript: (LiveTranscript) -> Void = { _ in }
+    public var playbackLevel: (Double) -> Void = { _ in }
+    public var emergencyStop: () -> Void = {}
     public var liveActivity: (LiveActivity) -> Void = { _ in }
     public var axQuery: (AXQuery, Int, Double) -> Void = { _, _, _ in }  // (query, elements, ms)
     /// A point or ink line was shown on the overlay.
@@ -174,6 +176,7 @@ public final class ClientSession {
     /// held, or Live on). The app owns the microphone, so it answers; nil
     /// counts Live alone. Read on the main thread, where brain events land.
     public var microphoneOpen: (() -> Bool)?
+    public weak var microphone: MicStreamer?
     private var voice: VoicePlayer?
     var lastState: ClientState?
     var lastFocus: (role: String, title: String, context: String)?
@@ -277,7 +280,11 @@ public final class ClientSession {
         connection.onEvent = { [weak self] in self?.handle($0) }
         connection.onMedia = { [weak self] m in
             guard let self, self.mayTalk, m.kind == .voice, self.speakLive, !self.stopped else { return }
-            if self.voice == nil { self.voice = VoicePlayer() }
+            guard self.live?.on == true else { return }
+            if self.voice == nil {
+                self.voice = self.microphone?.output ?? VoicePlayer()
+                self.voice?.onLevel = { [weak self] in self?.events.playbackLevel($0) }
+            }
             self.voice?.play(m.payload)
         }
         connection.onClose = { [weak self] why in
@@ -307,7 +314,10 @@ public final class ClientSession {
             events.log("input tap off for this session")
         }
         connection.connect()
-        overlay?.model.onStop = { [weak self] in self?.userStop() }
+        overlay?.model.onStop = { [weak self] in
+            self?.userStop()
+            self?.events.emergencyStop()
+        }
         overlay?.model.onLog = { [weak self] line in self?.events.log(line) }
         overlay?.model.onConfirm = { [weak self] id, ok in
             self?.send(EventType.confirmReply, ConfirmReply(confirmID: id, approved: ok))
@@ -321,6 +331,8 @@ public final class ClientSession {
 
     public func close() {
         stopped = true
+        voice?.flush(); voice = nil
+        connection.onMedia = nil
         connection.onEvent = nil
         connection.onOpen = nil
         connection.onClose = nil
@@ -642,8 +654,9 @@ public final class ClientSession {
     }
 
     public func stopLive() {
+        live = nil
         send(EventType.liveStop, [String: String]())
-        voice?.flush()
+        voice?.flush(); voice = nil
     }
 
     func answerAX(_ q: AXQuery) {
@@ -953,7 +966,7 @@ public final class ClientSession {
         case EventType.liveState:
             if let l = try? env.payload(LiveState.self) {
                 live = l.on ? l : nil
-                if !l.on { voice?.flush() }
+                if !l.on { voice?.flush(); voice = nil }
                 overlay?.model.set(state: l.on && config.sendsMicrophone ? .listening : .idle)
                 if let e = l.error { overlay?.model.showError(e) }
                 events.liveState(l)
@@ -1352,6 +1365,7 @@ public final class ClientSession {
         case .interrupt: halt(nack: .userInput)
         case .killAll:
             halt(nack: .escape)
+            events.emergencyStop()
             stopped = true
             overlay?.model.set(state: .paused, text: "Stopped")
         }
