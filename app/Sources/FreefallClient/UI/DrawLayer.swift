@@ -18,7 +18,7 @@ enum DrawMetrics {
     /// with the gap after it.
     static let mark: CGFloat = 14
     static let markSpan: CGFloat = 18
-    /// The "Drift" header line on note and answer cards.
+    /// The "SayRipple" header line on note and answer cards.
     static let cardHeader: CGFloat = 20
 
     static func textSize(_ s: String, font: NSFont, width: CGFloat = 1000) -> CGSize {
@@ -399,7 +399,7 @@ struct CardButton: View {
     }
 }
 
-/// A short glass note (`card`), headed "Drift" like the answer card so it
+/// A short glass note (`card`), headed "SayRipple" like the answer card so it
 /// never passes for a system alert or another app's.
 struct NoteCard: View {
     let text: String
@@ -409,14 +409,14 @@ struct NoteCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
                 Image(systemName: icon ?? "text.bubble.fill").foregroundStyle(accent).font(.system(size: 11, weight: .semibold))
-                Text("Drift").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
+                Text("SayRipple").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
             }
             .frame(height: DrawMetrics.cardHeader - 4)
             Text(text).font(Font(DrawMetrics.cardFont)).foregroundStyle(Theme.Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Drift note: \(text)")
+        .accessibilityLabel("SayRipple note: \(text)")
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
         .overlay(alignment: .leading) {
@@ -439,7 +439,7 @@ struct AnswerCard: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Image(systemName: icon ?? "text.bubble.fill").foregroundStyle(accent).font(.system(size: 12, weight: .semibold))
-                Text("Drift").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
+                Text("SayRipple").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
                 Spacer()
                 // Plain SwiftUI taps (no AppKit buttons): the same in the panel and in offscreen renders.
                 CardButton(title: copied ? "Copied" : "Copy", symbol: copied ? "checkmark" : "doc.on.doc", help: "Copy the answer") {
@@ -465,7 +465,7 @@ struct AnswerCard: View {
         // Belt and braces with attributed(): no URL ever opens from the card.
         .environment(\.openURL, OpenURLAction { _ in .discarded })
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Drift's answer")
+        .accessibilityLabel("SayRipple's answer")
     }
 
     var blocks: some View {

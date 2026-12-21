@@ -118,7 +118,7 @@ enum OnboardingRender {
         let plate = RoundedRectangle(cornerRadius:188,style:.continuous)
             .fill(LinearGradient(colors:[Color(red:0.06,green:0.16,blue:0.29),Color(red:0.025,green:0.04,blue:0.1)],startPoint:.topLeading,endPoint:.bottomTrailing))
             .frame(width:824,height:824)
-            .overlay { DriftMark(size:736) }
+            .overlay { SayRippleMark(size:736) }
             .frame(width:1024,height:1024)
         let icon = ImageRenderer(content:plate)
         if let cg = icon.cgImage {
@@ -142,7 +142,7 @@ enum OnboardingRender {
             try? NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:out.appendingPathComponent("Cursor.png"))
         }
         for (stage,name) in ["Welcome","Pointer","Highlights"].enumerated() {
-        let intro = ImageRenderer(content: DriftWelcome(stage:stage,start:{}).environment(\.onboardingStatic,true))
+        let intro = ImageRenderer(content: SayRippleWelcome(stage:stage,start:{}).environment(\.onboardingStatic,true))
         intro.scale = 2
         if let cg = intro.cgImage {
             try? NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:out.appendingPathComponent(name+".png"))

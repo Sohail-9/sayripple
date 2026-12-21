@@ -144,8 +144,8 @@ struct PopoverView: View {
 
     var header: some View {
         HStack(spacing: 8) {
-            DriftMark(size:28).padding(3).background(P.stratos,in:RoundedRectangle(cornerRadius:10))
-            Text("Drift").font(.system(size:20,weight:.semibold)).tracking(-0.7).foregroundStyle(P.ink)
+            SayRippleMark(size:28).padding(3).background(P.stratos,in:RoundedRectangle(cornerRadius:10))
+            Text("SayRipple").font(.system(size:20,weight:.semibold)).tracking(-0.7).foregroundStyle(P.ink)
             Spacer()
             HStack(spacing: 5) {
                 Circle().fill(statusText.1).frame(width: 6, height: 6)

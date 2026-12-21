@@ -6,7 +6,7 @@ private let lagoon = Color(red:0.26, green:0.95, blue:0.84)
 private let polar = Color(red:0.45, green:0.65, blue:1)
 private let midnight = Color(red:0.035, green:0.065, blue:0.13)
 
-struct DriftMark: View {
+struct SayRippleMark: View {
     var size: CGFloat = 32
     var body: some View {
         MantaMark().frame(width:size,height:size)
@@ -21,7 +21,7 @@ struct VoiceStrip: View {
     @Environment(\.accessibilityReduceMotion) var reduce
     var body: some View {
         HStack(spacing:12) {
-            DriftMark(size:25)
+            SayRippleMark(size:25)
             VStack(alignment:.leading,spacing:1) {
                 Text(live ? "Live voice" : "Listening").font(.system(size:12,weight:.semibold))
                 Text(scope).font(.system(size:10)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
@@ -42,17 +42,17 @@ struct VoiceStrip: View {
     }
 }
 
-final class DriftMeter: ObservableObject {
+final class SayRippleMeter: ObservableObject {
     @Published var level = 0.0
     @Published var live = false
     @Published var scope = ""
 }
 private struct MeterHost: View {
-    @ObservedObject var meter: DriftMeter
+    @ObservedObject var meter: SayRippleMeter
     var body: some View { VoiceStrip(level:meter.level, live:meter.live, scope:meter.scope).frame(width:348,height:90) }
 }
 final class VoiceHUD {
-    let meter = DriftMeter()
+    let meter = SayRippleMeter()
     private var panel: NSPanel?
     func sync(active: Bool, live: Bool, scope: String) {
         guard active else { panel?.orderOut(nil); meter.level = 0; return }
@@ -77,7 +77,7 @@ final class VoiceHUD {
     }
 }
 
-struct DriftWelcome: View {
+struct SayRippleWelcome: View {
     var start: () -> Void
     @State private var stage = 0
     init(stage: Int = 0, start: @escaping () -> Void) {
@@ -86,13 +86,13 @@ struct DriftWelcome: View {
     }
     @Environment(\.accessibilityReduceMotion) var reduced
     @Environment(\.onboardingStatic) var still
-    private let titles = ["Speak naturally.", "See where Drift is going.", "Follow the highlights."]
-    private let details = ["Hold your talk shortcut for one request, or turn on Live for a conversation.","A blue pointer shows the next target. Press Esc twice to stop the action.","Ask Drift to point out a control or mark the next step on screen."]
+    private let titles = ["Speak naturally.", "See where SayRipple is going.", "Follow the highlights."]
+    private let details = ["Hold your talk shortcut for one request, or turn on Live for a conversation.","A blue pointer shows the next target. Press Esc twice to stop the action.","Ask SayRipple to point out a control or mark the next step on screen."]
     var body: some View {
         VStack(spacing:0) {
             HStack(spacing:8) {
-                DriftMark()
-                Text("Drift").font(.system(size:23,weight:.semibold)).tracking(-0.8)
+                SayRippleMark()
+                Text("SayRipple").font(.system(size:23,weight:.semibold)).tracking(-0.8)
                 Spacer()
                 Text("INTERACTIVE PREVIEW").font(.system(size:10,weight:.medium,design:.monospaced)).tracking(1.4).foregroundStyle(.white.opacity(0.7))
             }.padding(.horizontal,42).padding(.top,34)
@@ -151,7 +151,7 @@ struct DriftWelcome: View {
             Text(details[stage]).font(.system(size:16)).lineSpacing(4).foregroundStyle(.white.opacity(0.78)).multilineTextAlignment(.center).frame(width:475,height:60)
             Spacer()
             Button(action:start) {
-                HStack { Text("Set up Drift"); Image(systemName:"arrow.right") }.font(.system(size:15,weight:.semibold)).padding(.horizontal,32).frame(height:46).background(.white,in:Capsule()).foregroundStyle(midnight)
+                HStack { Text("Set up SayRipple"); Image(systemName:"arrow.right") }.font(.system(size:15,weight:.semibold)).padding(.horizontal,32).frame(height:46).background(.white,in:Capsule()).foregroundStyle(midnight)
             }.buttonStyle(.plain).keyboardShortcut(.defaultAction)
             Text("This preview uses no microphone or screen data.").font(.system(size:12)).foregroundStyle(.white.opacity(0.68)).padding(.top,14).padding(.bottom,34)
         }.frame(width:720,height:700).foregroundStyle(.white)
