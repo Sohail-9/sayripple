@@ -83,7 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         state.overlay.model.followPointer = state.followCursor
         state.overlay.show()
         indicatorObserver = state.$status.combineLatest(state.$live, state.$captureMode, state.$privateApp)
-            .combineLatest(state.$label, state.$listening)
+            .combineLatest(state.$label, state.$listening, state.$wakePhase)
             .sink { [weak self] _ in
                 // Published emits before the properties are set.
                 DispatchQueue.main.async { self?.refreshIndicator() }
@@ -312,6 +312,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func applicationWillTerminate(_ n: Notification) {
+        state.wake.stop()
         state.session?.close()
         state.cancelChatGPTSignIn?()  // a `codex login` still waiting stops with the app
         state.brain.stop()  // only stops a brain this app started
@@ -329,10 +330,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         if state.status == .connected {
             item.length = NSStatusItem.variableLength
             b.imagePosition = .imageLeading
-            b.title = " " + state.menuBarTitle
+            b.title = (state.wakePhase.enabled ? " Hey Manta · " : " ") + state.menuBarTitle
             b.toolTip = "\(state.sendingText). Hold \(state.companion.talk.display) to talk."
             b.setAccessibilityLabel("SayRipple\(word). \(state.sendingText)")
         } else {
+            if state.wakePhase.enabled {
+                item.length = NSStatusItem.variableLength
+                b.title = " Hey Manta"
+                b.imagePosition = .imageLeading
+                b.toolTip = state.wakePhase.note
+                b.setAccessibilityLabel("SayRipple. " + state.wakePhase.note)
+                return
+            }
             item.length = NSStatusItem.squareLength
             b.title = ""
             b.imagePosition = .imageOnly

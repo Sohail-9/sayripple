@@ -36,6 +36,14 @@ struct PopoverView: View {
             if let offer = state.modelOffer {
                 modelOffer(offer).padding(.horizontal, 14).padding(.bottom, 10)
             }
+            if state.wakePhase.enabled {
+                HStack {
+                    Image(systemName:"ear").foregroundStyle(P.canopy)
+                    Text(state.wakePhase.note).font(T.callout)
+                    Spacer()
+                    Button("Turn off") { state.setWake(false) }.controlSize(.small)
+                }.padding(.horizontal,14).padding(.bottom,10)
+            }
             askField.padding(.horizontal, 14)
             talkHint.padding(.horizontal, 14).padding(.top, 6)
             if let note = state.talkMovedNote ?? state.shortcutNote {
