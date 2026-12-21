@@ -34,6 +34,7 @@ from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
 from .resolve import Found, Resolver
 
 LIVE_PROMPT = f"""You are Manta, SayRipple’s assistant, a voice and screen assistant on the user's {"Windows PC" if sys.platform == "win32" else "Mac"}. You hear the user live and see their screen as a video (about one frame per second; the newest frame is the current screen).
+Follow English, Hindi and Hinglish naturally, including code switching within a request. Mirror the user's language in replies unless asked otherwise. Keep UI names and dictated content exact. For “Downloads खोलो aur latest PDF dikhao”, locate Downloads and identify the latest PDF. Keep tool syntax in English. Do not act on an incomplete or ambiguous fragment. If the user corrects a target, check the current screen before proceeding.
 
 Act with tools as soon as the request is clear, even mid-sentence; harmless steps need no permission. Keep spoken replies to a few words and never read out coordinates.
 
@@ -283,6 +284,7 @@ class LiveAgent:
         # when it asked for it (live.start speak: true); transcripts always do.
         self.speak = speak
         self.last_voice_t = -1e9
+        self.last_transcript_t = -1e9
         self.last_tool_t = -1e9
         self.trace: list[dict[str, Any]] = []
         self.metrics = LiveMetrics()
@@ -371,7 +373,13 @@ class LiveAgent:
             burst = getattr(self.backend, "burst_fps", self.backend.max_fps)
             return min(fast, 1.0 / max(0.05, burst))
         busy = now - self.last_voice_t < 1.0 or now - self.last_tool_t < self.busy_hold_s or bool(self.tasks)
-        return fast if busy else max(fast, self.idle_gap_s)
+        # Keep context fresh while the model interprets a quiet voice, then
+        # taper to the idle rate. Never exceed the provider's normal cap here.
+        if busy:
+            return fast
+        if now - self.last_transcript_t < 3.0:
+            return max(fast, self.idle_gap_s / 2)
+        return max(fast, self.idle_gap_s)
 
     def frame_held(self, f: Frame) -> bool:
         """True while the client holds frames, or for a frame from before the
@@ -486,10 +494,11 @@ class LiveAgent:
                     self._cancelled_calls.add(cid_str)
                     task.cancel()
         elif ev.kind == "transcript_in":
+            self.last_transcript_t = s.clock.now()
             self.user_text = (self.user_text + ev.text) if not ev.final else ev.text
             self.trace.append({"t": round(s.clock.now(), 3), "user": self.user_text[-200:]})
             await s.emit("live.transcript", role="user", text=self.user_text[-400:], final=ev.final)
-            if ev.final and self.duplex and is_stop(ev.text):
+            if ev.final and is_stop(ev.text):
                 await self._spoken_stop()
         elif ev.kind == "transcript_out":
             if self.heard_stop:
@@ -506,11 +515,13 @@ class LiveAgent:
             self.trace.append({"t": round(s.clock.now(), 3), "vad": "start" if ev.active else "end"})
             if ev.active:
                 self.user_text = ""
+                self.heard_stop = False
+                self.last_voice_t = s.clock.now()
                 if self.duplex:
-                    self.heard_stop = False
                     await self._barge_in()
             await s.emit("live.activity", who="user", active=ev.active)
         elif ev.kind == "interrupted":
+            self._cancel_interrupted_tools()
             # Discard the partial reply before either turn_complete or the next reply arrives.
             self.agent_text = ""
             self.playing_until = NOT_PLAYING
@@ -526,6 +537,12 @@ class LiveAgent:
         elif ev.kind == "error":
             self.metrics.errors.append(ev.text[:200])
 
+    def _cancel_interrupted_tools(self) -> None:
+        for cid, task in list(self._tool_tasks.items()):
+            if not task.done():
+                self._barged.add(cid)
+                task.cancel()
+
     async def _barge_in(self) -> None:
         """The user started talking on a full-duplex backend, which sends no
         `interrupted` and cancels nothing itself: tool calls still running
@@ -533,10 +550,7 @@ class LiveAgent:
         them, and while the agent's voice is still playing the client is
         told to drop it (`interrupted`), as the server does on other models."""
         s = self.s
-        for cid, task in list(self._tool_tasks.items()):
-            if not task.done():
-                self._barged.add(cid)
-                task.cancel()
+        self._cancel_interrupted_tools()
         if s.clock.now() < self.playing_until + PLAYBACK_SLACK_S:
             self.playing_until = NOT_PLAYING
             self.agent_text = ""
