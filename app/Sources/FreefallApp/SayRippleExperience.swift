@@ -86,8 +86,8 @@ struct SayRippleWelcome: View {
     }
     @Environment(\.accessibilityReduceMotion) var reduced
     @Environment(\.onboardingStatic) var still
-    private let titles = ["Speak naturally.", "See where SayRipple is going.", "Follow the highlights."]
-    private let details = ["Hold your talk shortcut for one request, or turn on Live for a conversation.","A blue pointer shows the next target. Press Esc twice to stop the action.","Ask SayRipple to point out a control or mark the next step on screen."]
+    private let titles = ["Meet Manta.", "Follow Manta.", "Follow the highlights."]
+    private let details = ["Hold your talk shortcut to speak to Manta, or turn on Live for a conversation.","A blue pointer shows the next target. Press Esc twice to stop the action.","Ask Manta to point out a control or mark the next step on screen."]
     var body: some View {
         VStack(spacing:0) {
             HStack(spacing:8) {

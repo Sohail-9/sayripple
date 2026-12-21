@@ -312,7 +312,7 @@ struct OnboardingView: View {
             return grantedCount == 3
                 ? Copy(title: "All allowed", subtitle: "SayRipple can see, hear and act. Nothing more to do here.")
                 : Copy(title: "Let SayRipple see, hear and act", subtitle: "Allowed ones fold away. Each button opens the right page in System Settings.")
-        case .voice: return Copy(title: "Choose how SayRipple hears you", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
+        case .voice: return Copy(title: "Choose how Manta hears you", subtitle: "Pick a speech model to keep your voice on this Mac. Answers appear written on screen.")
         case .practice: return Copy(title: "Try it safely", subtitle: "Practice in a sample app without changing anything on your Mac.")
         }
     }
