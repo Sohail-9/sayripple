@@ -1,4 +1,4 @@
-# SayRipple 0.7 · Mac preview
+# SayRipple 0.8 · Mac preview
 
 Quit the previous version. Unzip SayRipple-Mac.zip and move SayRipple.app to Applications. Look for the winged Manta icon in the menu bar. An upgrade may require granting permissions again. This build is locally signed for Apple silicon, macOS 14+. It has no Apple notarization. Avoid replacing the separate prototype if you kept it.
 
@@ -20,6 +20,14 @@ The moving pointer marks the agent’s target. Use Annotate in the command panel
 Wake listening keeps the microphone open and uses Apple's local US English speech model. No audio from this listener goes to a cloud recognizer. The completed command can send text and screen data to your selected model even in Dry-run. Nearby voices and recordings may activate it. Turn it off before confidential conversations.
 
 If unavailable, check System Settings → Privacy & Security → Microphone and Speech Recognition, then check English (US) Dictation availability. There is no automatic cloud fallback. Use push-to-talk or type instead.
+
+## Hands-free Live
+
+Configure Live as described below. While listening is off, select Settings → Voice → Start Live after the wake phrase. Review sharing if needed. Approval starts a manual Live session, so turn it off before enabling Listen for “Hey Manta”.
+
+Say “Hey Manta” alone and wait for Listening. Ask a question in English, Hindi or Hinglish. Follow up without repeating the wake phrase. Enable Speak replies for audio. After 15 idle seconds by default, the provider disconnects and local microphone listening resumes. Stop disarms listening. A five-minute limit also turns hands-free listening off.
+
+Anyone who says the phrase may start sharing your screen and microphone. Use the Local wake benchmark with listening off to check false activations before enabling this mode. See the [voice setup and measurements](README.md#hands-free-conversations).
 
 ## First session
 
