@@ -17,7 +17,7 @@
 
 SayRipple is a macOS menu bar app for working by voice or text. **Manta** is the assistant and the winged cursor that shows you where it’s looking. Ask it to point out a setting, explain a window, or operate an app while you watch.
 
-**Preview 0.6 · Apple silicon · macOS 14 or later**
+**Preview 0.7 · Apple silicon · macOS 14 or later**
 
 ## Quick start
 
@@ -35,7 +35,7 @@ The script downloads the pinned Python runtime and dependencies and creates `bui
 1. **Open SayRipple** and try the Voice, Pointer and Highlights previews. These use sample data. Click **Set up SayRipple** to continue.
 2. **Choose a planner** or try Demo for a simulated interaction. For a cloud model, connect a supported account or supply the corresponding API key in the app.
 3. **Pick one app** in Private mode. Start with Calculator and Dry-run. Screen Recording lets Manta see the window, Microphone enables speech, and Accessibility enables control. Reopen SayRipple if macOS requests it.
-4. **Open the winged menu bar icon** and type a request or hold the talk shortcut shown in the panel. For continuous conversation, see [Live voice](#live-voice).
+4. **Open the winged menu bar icon** and type a request or hold the talk shortcut shown in the panel. For hands-free commands, enable [Hey Manta](#hey-manta).
 
 > **Press Escape twice within one second to stop.** Check the result before retrying. Stopping cannot undo an action that already ran.
 
@@ -55,11 +55,21 @@ The script downloads the pinned Python runtime and dependencies and creates `bui
 
 Use **Annotate** to enable drawings, draft a highlight request, or clear marks. The images above show the built-in practice interface. Results in other apps depend on the selected model and the controls the app exposes.
 
+## Hey Manta
+
+After setup, open **Settings → Voice → Listen for “Hey Manta”** and allow Microphone and Speech Recognition. The menu bar shows **Hey Manta** while the microphone is on. Try this in Dry-run first.
+
+> Hey Manta, scroll down.
+
+Speak in one phrase, or say “Hey Manta” and wait for the floating listening meter. Finish one short command within nine seconds. Say “cancel” instead to discard it. The listener returns to standby after a command. Select **Turn off** in the menu panel to stop listening.
+
+This opt-in feature uses Apple's on-device US English speech recognition. Wake audio stays on the Mac. Completed command text follows the same provider and screen-sharing settings as typing. This is phrase recognition, not speaker authentication. Other voices or audio playing nearby can trigger it.
+
 ## Live voice
 
 In **Settings → Voice**, choose Gemini Live, Gemini Live Duplex, OpenAI Realtime or Realtime Mini. Set the matching provider key and restart after changing providers. Turn on **Live voice** from the menu bar. The floating meter shows microphone activity and the sharing scope.
 
-Try “Manta, what can you see in this window?” Manta is the assistant’s name. Saying it by itself does not activate the microphone. Use push-to-talk or switch on Live first. Turn Live off when you finish.
+Try “Manta, what can you see in this window?” Live listens continuously without a wake phrase and switches off Hey Manta. Turn Live off when you finish.
 
 ## What gets shared
 
