@@ -19,7 +19,6 @@ import SwiftUI
 //                                     and dark); needs no visible screen
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
-    let floating = MainActor.assumeIsolated { FloatingManta() }
     let state = AppState.shared
     var statusItem: NSStatusItem?
     let popover = NSPopover()
@@ -384,9 +383,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             }
             m.addItem(.separator())
         }
-        let floatItem = NSMenuItem(title:MainActor.assumeIsolated { floating.visible } ? "Hide floating Manta" : "Float Manta",
-                                   action:#selector(FloatingManta.switchMode), keyEquivalent:"")
-        floatItem.target = floating
+        let floatItem = NSMenuItem(title:state.showBuddy ? "Hide floating Manta" : "Float Manta",
+                                   action:#selector(toggleManta), keyEquivalent:"")
+        floatItem.target = self
         m.addItem(floatItem)
         let settings = NSMenuItem(title: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
         settings.target = self
@@ -394,6 +393,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         m.addItem(withTitle: "Quit SayRipple", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         return m
     }
+
+    @objc func toggleManta() { state.showBuddy.toggle() }
 
     @objc func openSettingsWindow() { show("settings") }
 
@@ -533,6 +534,11 @@ let argv = CommandLine.arguments
 let app = NSApplication.shared
 if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
     exit(MainActor.assumeIsolated { OnboardingRender.run(to: argv[i + 1]) } ? 0 : 1)
+} else if argv.contains("--local-voice") {
+    let voice = MainActor.assumeIsolated { LocalVoice() }
+    app.delegate = voice
+    app.setActivationPolicy(.accessory)
+    withExtendedLifetime(voice) { app.run() }
 } else if argv.contains("--float-manta") {
     let floating = MainActor.assumeIsolated { FloatingManta() }
     app.delegate = floating
