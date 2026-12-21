@@ -1,0 +1,13 @@
+# Keep binary assets and recorded test inputs byte-for-byte intact.
+*.icns binary
+*.jpg binary
+*.png binary
+*.wav binary
+
+# Make the on-disk representation of shared data consistent across platforms.
+*.json text eol=lf
+*.lock text eol=lf
+scripts/brain-lock*.txt text eol=lf
+scripts/ci/requirements-tools.txt text eol=lf
+LICENSE text eol=lf
+NOTICE.md text eol=lf
