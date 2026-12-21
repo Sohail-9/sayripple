@@ -1,4 +1,4 @@
-# SayRipple 0.6 · Mac preview
+# SayRipple 0.7 · Mac preview
 
 Quit the previous version. Unzip SayRipple-Mac.zip and move SayRipple.app to Applications. Look for the winged Manta icon in the menu bar. An upgrade may require granting permissions again. This build is locally signed for Apple silicon, macOS 14+. It has no Apple notarization. Avoid replacing the separate prototype if you kept it.
 
@@ -9,6 +9,17 @@ On a first launch, switch between Voice, Pointer and Highlights in the interacti
 The floating meter at the bottom of your display shows microphone activity during push-to-talk and Live voice. It lets clicks pass through. In Live mode it also shows the selected capture scope. Use the menu bar to turn off Live.
 
 The moving pointer marks the agent’s target. Use Annotate in the command panel to allow annotations, draft a highlight request or clear drawings. Review and submit the draft yourself. Actual highlights depend on the model and the app. Private capture excludes drawings.
+
+## Hands-free commands
+
+1. Complete setup. Choose Private sharing and Dry-run before enabling the listener. Leave Live off.
+2. Go to Settings → Voice and enable **Listen for “Hey Manta”**. Grant both Microphone and Speech Recognition access. The listener is off by default and stays off on relaunch.
+3. Say “Hey Manta, click seven” with Calculator selected. Pause to let the recognizer finalize the command. Alternatively, say “Hey Manta” alone and follow with one short request within nine seconds. Say “cancel” to abandon that request.
+4. Check the result before repeating. Commands heard while another task is active may be dropped. To shut down the listener, click the menu bar icon and choose Turn off. Stop, sleep, switching input modes, changing the microphone or changing the control mode also disarms it. Re-enable in Voice when ready.
+
+Wake listening keeps the microphone open and uses Apple's local US English speech model. No audio from this listener goes to a cloud recognizer. The completed command can send text and screen data to your selected model even in Dry-run. Nearby voices and recordings may activate it. Turn it off before confidential conversations.
+
+If unavailable, check System Settings → Privacy & Security → Microphone and Speech Recognition, then check English (US) Dictation availability. There is no automatic cloud fallback. Use push-to-talk or type instead.
 
 ## First session
 
