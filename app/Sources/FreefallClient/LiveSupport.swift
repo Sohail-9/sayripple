@@ -198,44 +198,68 @@ extension String {
 
 /// Plays the live agent's voice (PCM16 24 kHz mono chunks) as it streams in.
 public final class VoicePlayer {
-    let engine = AVAudioEngine()
+    let engine: AVAudioEngine
+    let shared: Bool
+    private var attached = false
+    private var epoch = 0
     let node = AVAudioPlayerNode()
     let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 24_000, channels: 1, interleaved: false)!
     var started = false
     public var onLevel: ((Double) -> Void)?
 
-    public init() {}
+    public init(engine: AVAudioEngine? = nil) {
+        self.engine = engine ?? AVAudioEngine()
+        shared = engine != nil
+    }
+
+    func attach() {
+        guard !attached else { return }
+        engine.attach(node)
+        engine.connect(node, to: engine.mainMixerNode, format: format)
+        attached = true
+    }
 
     public func play(_ pcm: Data) {
-        let n = pcm.count / 2
-        guard n > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(n)) else { return }
-        buf.frameLength = AVAudioFrameCount(n)
-        var samples = [Int16](repeating: 0, count: n)
-        _ = samples.withUnsafeMutableBytes { pcm.copyBytes(to: $0) }
-        let dst = buf.floatChannelData![0]
-        for i in 0..<n { dst[i] = Float(Int16(littleEndian: samples[i])) / 32768 }
-        onLevel?(AudioLevel.level(samples))
         if !started {
-            engine.attach(node)
-            engine.connect(node, to: engine.mainMixerNode, format: format)
-            do { try engine.start() } catch { return }
+            if shared && !engine.isRunning { return }
+            attach()
+            if !shared { do { try engine.start() } catch { return } }
             node.play()
             started = true
         }
-        node.scheduleBuffer(buf)
+        // Meter at playback time, not when a provider bursts audio packets.
+        let version = epoch
+        pcm.withUnsafeBytes { raw in
+            let samples = raw.bindMemory(to:Int16.self)
+            for start in stride(from:0,to:samples.count,by:960) {
+                let n = min(960,samples.count-start)
+                guard let buf = AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(n)) else { return }
+                buf.frameLength = AVAudioFrameCount(n)
+                let dst = buf.floatChannelData![0]
+                let block = Array(samples[start..<(start+n)])
+                for i in 0..<n { dst[i] = Float(Int16(littleEndian:block[i]))/32768 }
+                let level = AudioLevel.level(block)
+                node.scheduleBuffer(buf,completionCallbackType:.dataPlayedBack) { [weak self] _ in
+                    DispatchQueue.main.async {
+                        guard let self, self.epoch == version else { return }
+                        self.onLevel?(level)
+                    }
+                }
+            }
+        }
     }
 
-    /// Barge-in: drop whatever is still queued.
     public func flush() {
+        epoch += 1
+        onLevel?(0)
         guard started else { return }
         node.stop()
-        node.play()
+        started = false
     }
 
     public func stop() {
-        guard started else { return }
-        node.stop()
-        engine.stop()
-        started = false
+        flush()
+        if !shared { engine.stop() }
+        if attached { engine.detach(node); attached = false }
     }
 }
