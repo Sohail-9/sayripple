@@ -355,6 +355,13 @@ struct SettingsView: View {
     var voice: some View {
         Form {
             Section(header: FormHeader("Hey Manta")) {
+                Toggle("Neural Hey Manta filter (preview)", isOn:$state.neuralWake)
+                    .disabled(state.live || state.wakePhase.enabled)
+                    .onChange(of:state.neuralWake) { _, _ in
+                        state.wakeTrial = MantaTrial()
+                        state.trialStatus = ""
+                    }
+                Text("For hands-free Live and local trials only. Apple checks accepted phrases. Turn off if it misses your voice.").font(T.callout)
                 Toggle("Start Live after the wake phrase", isOn:$state.wakeToLive)
                     .disabled(state.live || state.wakePhase.enabled)
                 if state.wakeToLive {

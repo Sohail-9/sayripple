@@ -337,6 +337,7 @@ final class AppState: ObservableObject {
     @Published var label: BuddyState = .idle
     @Published var tasks: [TaskRecord] = []
     @Published var draft = ""
+    @Published var neuralWake = false
     @Published var wakeToLive = false
     @Published var trialExpected: Bool?
     @Published var wakeTrial = MantaTrial()
