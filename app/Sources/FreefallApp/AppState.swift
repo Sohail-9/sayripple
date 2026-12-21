@@ -327,7 +327,7 @@ final class AppState: ObservableObject {
     let reconnectPolicy = ReconnectPolicy()
     /// The try in progress after a drop; 0 when connected or not recovering.
     private(set) var reconnectAttempt = 0
-    private var reconnectWork: DispatchWorkItem?
+    var reconnectWork: DispatchWorkItem?
     let memory: MemoryStore
     let loginItem: LaunchAtLogin
     let microphones: AudioInputListing
@@ -337,6 +337,22 @@ final class AppState: ObservableObject {
     @Published var label: BuddyState = .idle
     @Published var tasks: [TaskRecord] = []
     @Published var draft = ""
+    @Published var wakeToLive = false
+    @Published var trialExpected: Bool?
+    @Published var wakeTrial = MantaTrial()
+    @Published var trialStatus = ""
+    @Published var lastLiveStartup: Int?
+    func runTrial(_ expected: Bool) {
+        guard canWake, !wakePhase.enabled, current == nil, pendingText.isEmpty else { return }
+        trialStatus = ""
+        trialExpected = expected
+        wake.enable(self)
+    }
+    @Published var followUpSeconds = 15
+    @Published var echoControl = true
+    var conversation: MantaConversation?
+    var conversationID = UUID()
+    var playbackUntil = 0.0
     let wake = MantaWake()
     @Published var wakePhase: MantaWake.Phase = .off {
         didSet { if oldValue != wakePhase { reflectVoice() } }
@@ -364,7 +380,7 @@ final class AppState: ObservableObject {
             brainSettingsChanged()
         }
     }
-    @Published var liveProvider: String { didSet { defaults.set(liveProvider, forKey: "liveProvider") } }
+    @Published var liveProvider: String { didSet { if liveProvider != oldValue { wake.stop() }; defaults.set(liveProvider, forKey: "liveProvider") } }
     /// One line about the brain: who runs it, or what went wrong, in plain words.
     @Published var brainNote: String?
     /// "Use my ChatGPT plan": is the user's Codex CLI there and signed in (category only).
@@ -452,6 +468,7 @@ final class AppState: ObservableObject {
     private let audioWatchLock = NSLock()
     private var stopAudioWatch: (() -> Void)?
     private var audioGeneration = 0
+    private var waitForLiveReady = false
     private var audioWarningShowing = false
     static let noAudioWarning = "No microphone audio"
     var confirmStarted: [String: Date] = [:]
@@ -752,10 +769,11 @@ final class AppState: ObservableObject {
 
     // MARK: - Session
 
-    private var connectionAttempt = UUID()
+    var connectionAttempt = UUID()
 
     /// Start the local brain if needed (and allowed), then open the session.
     func connect() {
+        if (wakeToLive || trialExpected != nil) && wakePhase.enabled && conversation == nil { wake.stop() }
         reconnectWork?.cancel()  // a connect now replaces a scheduled retry
         reconnectWork = nil
         let attempt = UUID()
@@ -956,6 +974,7 @@ final class AppState: ObservableObject {
         wire(s)
         status = .connecting
         session = s
+        s.microphone = mic as? MicStreamer
         s.start()
     }
 
@@ -1013,17 +1032,47 @@ final class AppState: ObservableObject {
             let lost = self.status == .connected || self.reconnectAttempt > 0
             self.status = .unreachable(why)
             self.failPending(why)
+            if self.conversation != nil { self.finishConversation(rearm:false); return }
             if self.live { self.endLive(notify: false) }
             if lost { self.recover(after: why) }
         }
+        s.events.playbackLevel = { [weak self, weak s] level in
+            guard let self, let s, self.session === s else { return }
+            self.showVoiceLevel(level)
+        }
+        s.events.liveActivity = { [weak self, weak s] event in
+            guard let self, let s, self.session === s, self.live else { return }
+            self.conversation?.activity(self.audioClock())
+            if event.interrupted == true || (event.who == "user" && event.active) {
+                self.showVoiceLevel(0)
+            }
+        }
+        s.events.liveTranscript = { [weak self, weak s] _ in
+            guard let self, let s, self.session === s else { return }
+            self.conversation?.activity(self.audioClock())
+        }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
+            if l.on && self.live {
+                if let turn = self.conversation, !turn.ready {
+                    self.lastLiveStartup = Int((self.audioClock()-turn.started)*1000)
+                }
+                self.conversation?.connected(self.audioClock())
+                self.audioWatchLock.lock()
+                self.waitForLiveReady = false
+                self.audioWatchLock.unlock()
+                self.voiceHUD.meter.caption = "Listening"
+            }
             self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) fps" }
             if !l.on && self.live { self.endLive(notify: false) }
         }
         s.events.say = { [weak self] text in
             self?.demoSaid = text
             self?.showAnswer(text)
+        }
+        s.events.emergencyStop = { [weak self, weak s] in
+            guard let self, let s, self.session === s else { return }
+            self.wake.stop()
         }
         s.events.label = { [weak self] l in self?.label = BuddyState(label: l.label) }
         // The companion shows the brain's resting Listening only while the
@@ -1215,11 +1264,19 @@ final class AppState: ObservableObject {
         audioWatchLock.lock()
         audioGeneration &+= 1
         let gen = audioGeneration
+        waitForLiveReady = requiresLive && conversation != nil
         audioWatch.start(now: audioClock())
         audioWatchLock.unlock()
         mic.onLevel = { [weak self] lv in
             DispatchQueue.main.async {
                 guard let self, self.audioGeneration == gen else { return }
+                if self.live {
+                    let now = self.audioClock()
+                    if self.playbackUntil > now { return }
+                    if self.conversation?.ready == false { return }
+                    if lv > 0.24 { self.conversation?.activity(now) }
+                    self.voiceHUD.meter.caption = self.label == .working ? "Operating" : (self.label == .thinking ? "Thinking" : "Listening")
+                }
                 self.overlay.model.setMicLevel(lv)
                 self.voiceHUD.meter.level = min(1,max(0,lv))
             }
@@ -1228,9 +1285,11 @@ final class AppState: ObservableObject {
             guard let self else { return }
             self.audioWatchLock.lock()
             let current = self.audioGeneration
+            let hold = self.waitForLiveReady
             self.audioWatchLock.unlock()
             guard current == gen else { return }
             if requiresLive && !self.live { return }
+            if hold { self.noteAudio(gen, at:self.audioClock()); return }
             self.audioSeq &+= 1
             self.session?.sendAudio(c, seq: self.audioSeq)
             self.noteAudio(gen, at: self.audioClock())
@@ -1319,8 +1378,8 @@ final class AppState: ObservableObject {
 
     /// Live on: the mic streams continuously to the live model, which watches
     /// the screen and acts through the same safety gate and modes.
-    func setLive(_ on: Bool) {
-        if on { wake.stop() }
+    func setLive(_ on: Bool, fromWake: Bool = false) {
+        if on && !fromWake && !live { wake.stop() }
         if on == live { return }
         if !on { wantsLive = false; endLive(notify: true); return }
         // Live streams the mic to its model: refused while the voice stays on
@@ -1340,6 +1399,7 @@ final class AppState: ObservableObject {
         }
         if listening { stopListening() }
         mic.deviceID = chosenMicrophone
+        (mic as? MicStreamer)?.echoControl = echoControl
         beginAudioCapture(requiresLive: true)
         do { try mic.start() } catch {
             endAudioCapture()
@@ -1348,11 +1408,16 @@ final class AppState: ObservableObject {
         }
         live = true
         liveDetail = "Starting"
+        if echoControl, let device = mic as? MicStreamer, !device.echoActive {
+            showProblem("Echo cancellation unavailable on this device. Use headphones to avoid feedback.")
+        }
         if let session, status == .connected { session.startLive(provider: LiveProviders.forApp(liveProvider)) } else if status != .connecting { connect() }
         overlay.model.set(state: .listening)
     }
 
     func endLive(notify: Bool) {
+        if conversation != nil { finishConversation(rearm:false); return }
+        playbackUntil = 0
         guard live else { return }
         live = false
         liveDetail = nil
@@ -1365,6 +1430,7 @@ final class AppState: ObservableObject {
 
     /// Push to talk: hold ⌃Space. In Live mode the mic is already open.
     func startListening() {
+        if conversation != nil { return }
         wake.stop()
         session?.stopSpeaking()  // the talk shortcut silences Freefall at once
         guard !listening, !live else { return }
@@ -1377,6 +1443,7 @@ final class AppState: ObservableObject {
         if session == nil || status != .connected { connect() }
         session?.resumeInput()
         mic.deviceID = chosenMicrophone
+        (mic as? MicStreamer)?.echoControl = false
         session?.beginTalk()
         beginAudioCapture(requiresLive: false)
         do {

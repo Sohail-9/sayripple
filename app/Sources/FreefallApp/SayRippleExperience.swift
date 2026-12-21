@@ -18,12 +18,13 @@ struct VoiceStrip: View {
     var level: Double
     var live: Bool
     var scope: String
+    var caption = "Live voice"
     @Environment(\.accessibilityReduceMotion) var reduce
     var body: some View {
         HStack(spacing:12) {
-            SayRippleMark(size:25)
+            MantaMark(lift:reduce ? 0 : level*1.45).frame(width:25,height:25)
             VStack(alignment:.leading,spacing:1) {
-                Text(live ? "Live voice" : "Listening").font(.system(size:12,weight:.semibold))
+                Text(live ? caption : "Listening").font(.system(size:12,weight:.semibold))
                 Text(scope).font(.system(size:10)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
             }.frame(width:102,alignment:.leading)
             Canvas { c,s in
@@ -46,10 +47,11 @@ final class SayRippleMeter: ObservableObject {
     @Published var level = 0.0
     @Published var live = false
     @Published var scope = ""
+    @Published var caption = "Live voice"
 }
 private struct MeterHost: View {
     @ObservedObject var meter: SayRippleMeter
-    var body: some View { VoiceStrip(level:meter.level, live:meter.live, scope:meter.scope).frame(width:348,height:90) }
+    var body: some View { VoiceStrip(level:meter.level, live:meter.live, scope:meter.scope,caption:meter.caption).frame(width:348,height:90) }
 }
 final class VoiceHUD {
     let meter = SayRippleMeter()
@@ -57,6 +59,7 @@ final class VoiceHUD {
     func sync(active: Bool, live: Bool, scope: String, woke: Bool = false) {
         guard active else { panel?.orderOut(nil); meter.level = 0; return }
         meter.live = live
+        meter.caption = live ? "Live voice" : "Listening"
         meter.scope = woke ? "Hey Manta" : (live ? scope : "Push to talk")
         guard let screen = NSScreen.main else { return }
         if panel == nil {
