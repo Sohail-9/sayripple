@@ -213,13 +213,17 @@ final class MantaWake {
 
     /// Local-only isolated keyword verification. No clip is handed to Live.
     private func verify(_ clip: Data) {
+        let started = ProcessInfo.processInfo.systemUptime
+        guard owner?.neuralWake != true || MantaKeyword.accepts(clip) else {
+            if owner?.trialExpected != nil { completeTrial(false, elapsed: 0) }
+            return
+        }
         guard let r = recognizer, r.supportsOnDeviceRecognition, r.isAvailable,
               let buffer = AppleOnDeviceSpeech.buffer(clip) else {
             stop(.failed("On-device speech unavailable.")); return
         }
         endWindow()
         let id = window
-        let started = ProcessInfo.processInfo.systemUptime
         let req = AppleOnDeviceSpeech.request()
         req.contextualStrings = ["Hey Manta"]
         request = req

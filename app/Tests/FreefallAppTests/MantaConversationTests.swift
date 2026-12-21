@@ -4,6 +4,17 @@ import Testing
 @testable import FreefallApp
 
 struct MantaConversationTests {
+    @Test func neuralGateRejectsInvalidAndSilentInput() {
+        for count in [0, 1919, 9601, 48000, 144002] {
+            #expect(!MantaKeyword.accepts(Data(count: count)))
+        }
+        let tone = (0..<24000).map { Int16(6000*sin(Double($0)*0.1)) }
+        let data = tone.withUnsafeBytes { Data($0) }
+        #expect(MantaFeatures.extract(data)?.count == 280)
+        let score = MantaKeyword.score(data)
+        #expect(score > 0 && score <= 1)
+    }
+
     @Test func shortSpeechOnly() {
         let quiet = Data(count:1920)
         let speech = Data(repeating:12,count:1920)
