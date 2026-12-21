@@ -17,7 +17,9 @@
 
 SayRipple is a macOS menu bar app for working by voice or text. **Manta** is the assistant and the winged cursor that shows you where it’s looking. Ask it to point out a setting, explain a window, or operate an app while you watch.
 
-**Preview 0.7 · Apple silicon · macOS 14 or later**
+**Preview 0.8 · Apple silicon · macOS 14 or later**
+
+**New in 0.8** · Say “Hey Manta” once, wait for **Listening**, then ask follow-up questions in English, Hindi or Hinglish. When the conversation goes quiet, Live disconnects and Manta returns to local standby. [Set up hands-free conversations](#hands-free-conversations).
 
 ## Quick start
 
@@ -57,6 +59,10 @@ Use **Annotate** to enable drawings, draft a highlight request, or clear marks. 
 
 ## Hey Manta
 
+### One command
+
+Leave **Start Live after the wake phrase** off.
+
 After setup, open **Settings → Voice → Listen for “Hey Manta”** and allow Microphone and Speech Recognition. The menu bar shows **Hey Manta** while the microphone is on. Try this in Dry-run first.
 
 > Hey Manta, scroll down.
@@ -65,11 +71,28 @@ Speak in one phrase, or say “Hey Manta” and wait for the floating listening 
 
 This opt-in feature uses Apple's on-device US English speech recognition. Wake audio stays on the Mac. Completed command text follows the same provider and screen-sharing settings as typing. This is phrase recognition, not speaker authentication. Other voices or audio playing nearby can trigger it.
 
+### Hands-free conversations
+
+1. Configure a [Live provider](#live-voice) and enable **Speak replies** for spoken answers. Start with Dry-run and a single test window.
+2. In **Settings → Voice**, turn off wake listening before selecting **Start Live after the wake phrase**. If prompted, choose **Review Live sharing…**. Approving starts Live immediately. Turn Live off before arming the listener.
+3. Enable **Listen for “Hey Manta”**. Say just “Hey Manta” and pause. Once the meter says **Listening**, try “What’s open here?” followed by “Iska Hindi mein summary do.”
+4. After 15 seconds of inactivity, Manta closes the Live connection and resumes local listening. Choose 10, 15, 30 or 60 seconds under **Return to standby after**. Stop, sleep or the five-minute session limit disarms hands-free listening.
+
+**Anyone nearby can trigger sharing.** Standby keeps the microphone open locally. A speech detector selects short clips for Apple’s on-device US English recognizer. A matching phrase starts sharing microphone audio and screen frames with the configured providers. Language support and interruption timing depend on the provider.
+
+### Check wake accuracy on your Mac
+
+With Live and wake listening off, open **Settings → Voice → Local wake benchmark**. Alternate **Test Hey Manta** with **Test another phrase** using near matches like “Hey Amanda.” Compare misses, false wakes and median and 95th-percentile delays in quiet and noisy rooms. Trials pause screen sharing and never start Live. Connection time is shown separately after a real activation.
+
+The [offline benchmark](scripts/benchmark-wake.swift) measures speech segmentation alone. Across 42 synthesized clips, the detector forwarded all six target clips and all 36 other spoken clips for verification. Median endpoint delay was 321 ms and the 95th percentile was 344 ms, including the 320 ms pause. These figures exclude phrase recognition, network time and spoken replies.
+
 ## Live voice
 
 In **Settings → Voice**, choose Gemini Live, Gemini Live Duplex, OpenAI Realtime or Realtime Mini. Set the matching provider key and restart after changing providers. Turn on **Live voice** from the menu bar. The floating meter shows microphone activity and the sharing scope.
 
-Try “Manta, what can you see in this window?” Live listens continuously without a wake phrase and switches off Hey Manta. Turn Live off when you finish.
+Manta’s wings follow reply volume. Try interrupting a reply with “Stop” or “Manta ruko.” Live adjusts screen capture pacing as speech and tasks progress. Enable **Echo cancellation for Live** before connecting, or use headphones if your audio device cannot use voice processing.
+
+Try “Manta, what can you see in this window?” Manually started Live listens continuously without a wake phrase and switches off Hey Manta. Turn Live off when you finish.
 
 ## What gets shared
 
