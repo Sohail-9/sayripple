@@ -1,3 +1,4 @@
+import FreefallCore
 import AppKit
 import AVFoundation
 import FreefallClient
@@ -35,7 +36,7 @@ struct MantaWakeGate {
 /// Each recognition window has its own token so late finals cannot act twice.
 final class MantaWake {
     enum Phase: Equatable {
-        case off, authorizing, standby, listening, failed(String)
+        case off, authorizing, standby, listening, conversation, failed(String)
         var enabled: Bool {
             switch self { case .off, .failed: return false; default: return true }
         }
@@ -44,11 +45,13 @@ final class MantaWake {
             case .off: return "Off"
             case .authorizing: return "Checking microphone and speech permissions…"
             case .standby: return "On this Mac · Say “Hey Manta”"
+            case .conversation: return "Live · microphone and screen shared"
             case .listening: return "Listening for one command…"
             case .failed(let reason): return reason
             }
         }
     }
+    private var detector = MantaPhraseDetector()
     private var generation = UUID()
     private var window = UUID()
     private var task: SFSpeechRecognitionTask?
@@ -75,6 +78,10 @@ final class MantaWake {
     }
 
     func stop(_ phase: Phase = .off) {
+        if let state = owner, state.conversation != nil {
+            state.finishConversation(rearm:false)
+            return
+        }
         generation = UUID()
         endWindow()
         stream?.stop()
@@ -86,6 +93,7 @@ final class MantaWake {
         observers.removeAll()
         if let lockObserver { DistributedNotificationCenter.default().removeObserver(lockObserver) }
         lockObserver = nil
+        owner?.trialExpected = nil
         owner?.wakePhase = phase
         owner = nil
     }
@@ -104,6 +112,10 @@ final class MantaWake {
         stop()
         owner = state
         guard state.canWake else { stop(.failed("Finish setup and stop Live or push-to-talk first.")); return }
+        if state.trialExpected == nil && state.wakeToLive && !state.permitsWakeLive {
+            stop(.failed("Finish active tasks, disable local-only speech and approve Live sharing first."))
+            return
+        }
         let token = generation
         state.wakePhase = .authorizing
         Task { @MainActor [weak self] in
@@ -124,6 +136,11 @@ final class MantaWake {
     }
 
     private func begin(_ state: AppState, token: UUID) {
+        if state.wakeToLive || state.trialExpected != nil {
+            guard state.permitsWakeLive || state.trialExpected != nil else { stop(); return }
+            state.closeForStandby()
+            detector = MantaPhraseDetector()
+        }
         lastEsc = -10
         gate = MantaWakeGate()
         attempts = 0
@@ -134,7 +151,12 @@ final class MantaWake {
         mic.onChunk = { [weak self] pcm in
             DispatchQueue.main.async {
                 guard let self, self.generation == token else { return }
+                guard self.stream != nil else { return }
                 self.lastAudio = ProcessInfo.processInfo.systemUptime
+                if self.owner?.wakeToLive == true || self.owner?.trialExpected != nil {
+                    if self.task == nil, let clip = self.detector.push(pcm) { self.verify(clip) }
+                    return
+                }
                 guard !self.closing, let request = self.request, let b = AppleOnDeviceSpeech.buffer(pcm) else { return }
                 request.append(b)
             }
@@ -162,15 +184,69 @@ final class MantaWake {
             if self?.generation == token { self?.stop() }
         }
         checkAudio(token)
-        listen()
+        if state.wakeToLive || state.trialExpected != nil { state.wakePhase = .standby } else { listen() }
+        if state.trialExpected != nil {
+            state.trialStatus = "Speak now · one local trial"
+            DispatchQueue.main.asyncAfter(deadline:.now()+8) { [weak self] in
+                guard let self, self.generation == token, self.task == nil else { return }
+                self.completeTrial(false, elapsed:0)
+            }
+        }
     }
 
     private func checkAudio(_ token: UUID) {
         DispatchQueue.main.asyncAfter(deadline:.now()+2) { [weak self] in
             guard let self, self.generation == token else { return }
+            guard self.stream != nil else { return }
             if ProcessInfo.processInfo.systemUptime - self.lastAudio > 4 {
                 self.stop(.failed("No microphone audio. Check the input and enable Hey Manta again."))
             } else { self.checkAudio(token) }
+        }
+    }
+
+    private func completeTrial(_ matched: Bool, elapsed: Int) {
+        guard let state = owner, let expected = state.trialExpected else { return }
+        state.wakeTrial.record(expected:expected,matched:matched,milliseconds:elapsed)
+        state.trialStatus = matched ? "Wake detected · \(elapsed) ms" : "No wake detected"
+        stop()
+    }
+
+    /// Local-only isolated keyword verification. No clip is handed to Live.
+    private func verify(_ clip: Data) {
+        guard let r = recognizer, r.supportsOnDeviceRecognition, r.isAvailable,
+              let buffer = AppleOnDeviceSpeech.buffer(clip) else {
+            stop(.failed("On-device speech unavailable.")); return
+        }
+        endWindow()
+        let id = window
+        let started = ProcessInfo.processInfo.systemUptime
+        let req = AppleOnDeviceSpeech.request()
+        req.contextualStrings = ["Hey Manta"]
+        request = req
+        req.append(buffer)
+        req.endAudio()
+        task = r.recognitionTask(with:req) { [weak self] result,error in
+            let matched = result?.isFinal == true && MantaPhraseDetector.matches(result?.bestTranscription.formattedString ?? "")
+            let done = result?.isFinal == true || error != nil
+            DispatchQueue.main.async {
+                guard let self, done, self.window == id else { return }
+                self.endWindow()
+                if self.owner?.trialExpected != nil {
+                    self.completeTrial(matched,elapsed:320 + Int(1000 * (ProcessInfo.processInfo.systemUptime - started)))
+                    return
+                }
+                guard matched, let state = self.owner else { return }
+                self.stream?.stop()
+                self.stream = nil
+                self.recognizer = nil
+                state.startConversation()
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline:.now()+4) { [weak self] in
+            if let self, self.window == id {
+                self.endWindow()
+                if self.owner?.trialExpected != nil { self.completeTrial(false,elapsed:0) }
+            }
         }
     }
 

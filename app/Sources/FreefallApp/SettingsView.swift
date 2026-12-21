@@ -355,15 +355,42 @@ struct SettingsView: View {
     var voice: some View {
         Form {
             Section(header: FormHeader("Hey Manta")) {
+                Toggle("Start Live after the wake phrase", isOn:$state.wakeToLive)
+                    .disabled(state.live || state.wakePhase.enabled)
+                if state.wakeToLive {
+                    Picker("Return to standby after",selection:$state.followUpSeconds) {
+                        ForEach([10,15,30,60],id:\.self) { n in Text("\(n) seconds").tag(n) }
+                    }.disabled(state.live)
+                    Text("Say “Hey Manta” by itself. Wait for Listening, then speak English, Hindi or Hinglish. Live shares microphone audio and the selected screen with your providers. Anyone nearby can activate it.").font(T.callout)
+                    if !state.consent.covers(state.recipients(includeLive:true)) {
+                        Button("Review Live sharing…") { state.setLive(true) }
+                        Text("Approving opens Live immediately. Stop Live before arming Hey Manta.").font(T.caption)
+                    }
+                }
                 Toggle("Listen for “Hey Manta”", isOn: Binding(get: { state.wakePhase.enabled }, set: { state.setWake($0) }))
                     .disabled(!state.wakePhase.enabled && !state.canWake)
                 Text(state.wakePhase.note).font(T.label).foregroundStyle(P.ink)
+                if !state.wakeToLive {
                 Text("While enabled, your microphone stays on. Apple speech recognition listens locally in US English. Say “Hey Manta, scroll down” and pause. The command text goes through your normal assistant, including any configured screen sharing.")
                     .font(T.callout).foregroundStyle(P.ink2)
                 Text("Finish setup first. Live, push-to-talk, Stop, sleep or quitting turns this off. Nearby voices can trigger actions.")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
+            }
+            Section(header: FormHeader("Local wake benchmark")) {
+                Text("Choose a trial, then say “Hey Manta” or a different phrase. This pauses screen sharing and never starts Live. Timing includes the 320 ms silence check.").font(T.callout)
+                HStack {
+                    Button("Test Hey Manta") { state.runTrial(true) }
+                    Button("Test another phrase") { state.runTrial(false) }
+                    Button("Reset") { state.wakeTrial = MantaTrial(); state.trialStatus = "" }
+                }.disabled(state.wakePhase.enabled || !state.canWake || state.current != nil)
+                Text(state.trialStatus).font(T.label)
+                Text(state.wakeTrial.summary).font(T.callout)
+                if let ms = state.lastLiveStartup { Text("Last Live connection after wake: \(ms) ms").font(T.caption) }
+            }
             Section(header: FormHeader("Voice")) {
+                Toggle("Echo cancellation for Live",isOn:$state.echoControl).disabled(state.live)
+
                 Picker("Microphone", selection: Binding(get: { state.companion.microphoneUID ?? "" },
                                                         set: { state.companion.microphoneUID = $0.isEmpty ? nil : $0 })) {
                     Text("System default").tag("")
@@ -373,7 +400,7 @@ struct SettingsView: View {
                     }
                 }
                 LabeledContent("Format") { Text("24 kHz mono, 40 ms chunks").font(T.mono).foregroundStyle(P.ink2) }
-                Text("The microphone opens while you hold the talk keys, and stays open while Live is on. A chosen microphone that is unplugged falls back to the system default.")
+                Text("The microphone stays on during Hey Manta and Live, or while you hold the talk keys. A chosen microphone that is unplugged falls back to the system default.")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
             Section(header: FormHeader("Live voice and screen")) {
