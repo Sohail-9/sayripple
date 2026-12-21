@@ -93,12 +93,23 @@ struct OverlayRootView: View {
                     .allowsHitTesting(false)
             }
             if model.visible && onThisScreen {
-                BuddyView(state: model.state, micLevel: model.micLevel, time: pose.time, breath: pose.breath,
-                          burst: model.burstStart.map { pose.time - $0 })
-                    .scaleEffect(pose.scale, anchor: UnitPoint(x: 16 / 28, y: 16 / 28))
-                    .rotationEffect(.degrees(pose.tilt), anchor: UnitPoint(x: 16 / 28, y: 16 / 28))
-                    .position(x: tip.x - 3 + 14 + pose.shake, y: tip.y - 3 + 14)
-                    .allowsHitTesting(false)
+                if !Theme.Motion.reduce && !Theme.Accessibility.increaseContrast && model.state.usesCanopy {
+                    let nose = UnitPoint(x:0.5,y:1.0/3.0)
+                    SwimmingManta(phase:pose.time*2.65,level:model.micLevel)
+                        .frame(width:144,height:144)
+                        .scaleEffect(0.56*pose.scale,anchor:nose)
+                        .rotationEffect(.degrees(-45+pose.tilt),anchor:nose)
+                        .position(x:tip.x+pose.shake,y:tip.y+24)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                } else {
+                    BuddyView(state: model.state, micLevel: model.micLevel, time: pose.time, breath: pose.breath,
+                              burst: model.burstStart.map { pose.time - $0 })
+                        .scaleEffect(pose.scale, anchor: UnitPoint(x: 16 / 28, y: 16 / 28))
+                        .rotationEffect(.degrees(pose.tilt), anchor: UnitPoint(x: 16 / 28, y: 16 / 28))
+                        .position(x: tip.x - 3 + 14 + pose.shake, y: tip.y - 3 + 14)
+                        .allowsHitTesting(false)
+                }
                 if let b = model.bubble {
                     let flip = center.x + 24 + 240 > size.width
                     let w: CGFloat = 264, h: CGFloat = 140
