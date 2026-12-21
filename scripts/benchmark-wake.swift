@@ -1,4 +1,4 @@
-// swiftc -O app/Sources/FreefallCore/MantaConversation.swift scripts/benchmark-wake.swift -o build/benchmark-wake
+// swiftc -O app/Sources/SayRippleCore/MantaConversation.swift scripts/benchmark-wake.swift -o build/benchmark-wake
 // Pass a directory of mono 24 kHz WAV files named Voice-rate-phrase.wav.
 // This measures segmentation, before macOS Speech checks the phrase.
 import AVFoundation

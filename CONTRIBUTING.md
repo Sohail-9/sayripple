@@ -22,11 +22,9 @@ py -3.12 -m venv .venv
 
 Keep Win32 calls behind platform checks. Test event encoding with a fake dispatcher, use synthetic frames, and bind local test servers to loopback only. The Swift app builds on macOS only.
 
-## The merge gate: `make ci`
+## Local checks
 
-Nothing merges unless `make ci` passes. CI runs the same targets, one job per
-part, on every pull request (macOS and Linux; Windows runs the same pytest and
-cargo commands). It stops at the first problem:
+Run `make ci` for the repository checks. The [workflow templates](packaging/templates/workflows) document the build and release jobs. They are inactive and do not publish packages when you push.
 
 | Part | Target | What it checks |
 | --- | --- | --- |
@@ -59,7 +57,7 @@ issue, never the whole job.
 
 ## How we review contributions
 
-Freefall can see your screen and act in your apps, and many people send
+SayRipple can see your screen and act in your apps, and many people send
 changes, so every change goes through the same steps:
 
 - **Read by the maintainer.** Every change is reviewed by the maintainer
@@ -76,7 +74,7 @@ changes, so every change goes through the same steps:
 - **The safety gate holds.** It asks before sending a
   message or email, deleting, purchases and payments, and entering
   credentials. No answer within 60 s means no, a client with no screen
-  answers no unless told otherwise, and Space or Return asks when Freefall
+  answers no unless told otherwise, and Space or Return asks when SayRipple
   cannot tell what it would press. Quitting an app or closing a window or
   tab asks even with confirmations off. Details: [SECURITY.md](SECURITY.md).
 
@@ -91,7 +89,7 @@ changes, so every change goes through the same steps:
 
 ## Adding a provider
 
-1. Add `src/freefall/providers/<vendor>.py` with `create(model, config) -> Provider`.
+1. Add `src/sayripple/providers/<vendor>.py` with `create(model, config) -> Provider`.
 2. Register the vendor alias in `providers/__init__.py` (`VENDORS`).
 3. Add a key env var default in `config.py` (`DEFAULT_KEY_ENVS`) and a base URL if needed.
 4. Add a mocked streaming test in `tests/test_providers.py`.
@@ -104,7 +102,7 @@ Implement `decide/base.py`'s `Decider` protocol in `decide/<name>.py` with `crea
 
 The Windows and Linux clients are Rust, in `clients/` (shared core plus one
 crate per OS); every test runs on any OS with fake backends:
-`make test-clients`. The wire protocol is `protocol/freefall-protocol.v1.json`;
+`make test-clients`. The wire protocol is `protocol/sayripple-protocol.v1.json`;
 change it first, then the brain and the clients (`make test-protocol`). Layout,
 technology choice and the first tasks per OS: `clients/MONOREPO.md`.
 

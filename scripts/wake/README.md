@@ -18,10 +18,10 @@ Run from the repository root with Swift, Python 3 and NumPy installed. The corpu
 ```bash
 mkdir -p build/modules
 python3 scripts/wake/corpus.py
-swiftc -O -module-cache-path build/modules app/Sources/FreefallCore/MantaFeatures.swift scripts/wake/features.swift -o build/features
+swiftc -O -module-cache-path build/modules app/Sources/SayRippleCore/MantaFeatures.swift scripts/wake/features.swift -o build/features
 # Optional retraining
 VECLIB_MAXIMUM_THREADS=1 python3 scripts/wake/train.py
-swiftc -O -module-cache-path build/modules app/Sources/FreefallCore/Manta*.swift scripts/wake/replay.swift -o build/manta-replay
+swiftc -O -module-cache-path build/modules app/Sources/SayRippleCore/Manta*.swift scripts/wake/replay.swift -o build/manta-replay
 build/manta-replay
 build/manta-replay --paced
 bash scripts/wake/build.sh

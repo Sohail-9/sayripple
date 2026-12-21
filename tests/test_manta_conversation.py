@@ -3,10 +3,10 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from freefall.audio.utterance import is_stop
-from freefall.live.agent import LiveAgent
-from freefall.live.base import LiveEvent
-from freefall.live.fake import FakeLiveBackend
+from sayripple.audio.utterance import is_stop
+from sayripple.live.agent import LiveAgent
+from sayripple.live.base import LiveEvent
+from sayripple.live.fake import FakeLiveBackend
 
 
 @pytest.mark.parametrize("text", ["Manta stop", "रुको", "Manta, ruk jao", "बस करो", "band karo"])

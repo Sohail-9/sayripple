@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>SayRipple • Manta</title>
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#5dfff2"/><stop offset=".47" stop-color="#00b8fa"/>
+      <stop offset=".78" stop-color="#2354ef"/><stop offset="1" stop-color="#7d4aff"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#09142b"/>
+  <path d="M41 39Q87 77 129 65T223 76Q132 113 207 215Q129 132 42 206Q79 124 41 39Z" fill="url(#wing)" stroke="#b3f7ff" stroke-width="3"/>
+</svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>SayRipple</string>
+	<key>CFBundleExecutable</key>
+	<string>SayRipple</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.drift.desktop</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>SayRipple</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.8.0</string>
+	<key>CFBundleVersion</key>
+	<string>7</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>SayRipple looks at your screen so it can see what you ask about and check its own work.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SayRipple uses your microphone for push-to-talk and on-device Hey Manta listening. Live sessions share audio with the selected provider.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>SayRipple recognizes Hey Manta and spoken commands on this Mac. Command text can be sent to your selected model. Apple speech also provides a local push-to-talk fallback.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>SayRipple uses Apple Events to control apps on your Mac when you ask it to.</string>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>SayRipple uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>MIT License</string>
+</dict>
+</plist>
