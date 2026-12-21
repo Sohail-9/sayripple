@@ -8,6 +8,7 @@
   <a href="#choose-a-mode">Modes</a> ·
   <a href="#try-it">Examples</a> ·
   <a href="#what-gets-shared">Privacy</a> ·
+  <a href="#upgrading-to-sayripple-08">Upgrade</a> ·
   <a href="#development">Development</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
@@ -144,38 +145,43 @@ Try “Manta, what can you see in this window?” Manually started Live listens 
 - **Live sends microphone audio and periodic screen frames** to the selected provider. Local-only speech settings disable Live. Cloud use may incur charges.
 - **Keys saved in the app use macOS Keychain.** Never commit credentials. Review requests involving sensitive data, payments, deletion or sending messages yourself.
 
-Upgrading from Drift? Quit the old app first. SayRipple keeps the original bundle identifier, Keychain service and local data paths, including `~/.drift`. macOS may ask for permissions again. See the [setup guide](GUIDE.md) for more detail.
+## Upgrading to SayRipple 0.8
+
+**Mac app** — Quit the previous version before replacing it in Applications. The ZIP includes a matching client and engine. SayRipple keeps the existing bundle identifier, Keychain service and desktop data paths, including `~/.drift`. macOS may ask for permissions again. See the [setup guide](GUIDE.md).
+
+**Source and CLI installations** — Rebuild the client and engine from the same checkout. Their session handshake changed with the rename. If you run the engine separately, stop the previous engine before reconnecting.
+
+| Component | What to update |
+| --- | --- |
+| Mac client | Run `bash build-sayripple.sh` from the repository root. |
+| Python engine | Reinstall the editable package using the [development commands](#development). Use `import sayripple` in Python and `sayripple` in the terminal. |
+| CLI configuration | Copy existing settings to `~/.config/sayripple/config.toml` or use `sayripple.toml` in the working directory. |
+| Environment | Update app-specific variables to the `SAYRIPPLE_` prefix. Provider key names stay the same. See [the environment example](.env.example). |
 
 ## Development
-
-The Mac targets are `SayRippleApp`, `SayRippleClient` and `SayRippleCore`. The engine imports as `sayripple` and the CLI runs as `sayripple`. Reinstall editable Python environments and rebuild clients together after upgrading. The client and engine use the same versioned [session protocol](protocol/sayripple-protocol.v1.json).
-
-For manual CLI setups, use `~/.config/sayripple/config.toml` or `sayripple.toml` in the working directory and the `SAYRIPPLE_` prefix for app-specific environment variables. Provider keys keep their existing names. The desktop app retains the existing Keychain service and bundle ID.
 
 The Swift client captures the selected screen area, handles audio and draws Manta. A local WebSocket carries events and media to a Python engine. The engine routes requests to local shortcuts or model providers. Action checks run before the client posts input.
 
 | Component | Source |
 | --- | --- |
 | Menu bar, settings and onboarding | [SayRippleApp](app/Sources/SayRippleApp) |
+| Shared types, permissions and coordinate mapping | [SayRippleCore](app/Sources/SayRippleCore) |
 | Cursor, voice and screen overlays | [SayRippleClient](app/Sources/SayRippleClient/UI) |
 | Local command handling and tests | [LocalVoice.swift](app/Sources/SayRippleApp/LocalVoice.swift) · [LocalVoiceTests.swift](app/Tests/SayRippleAppTests/LocalVoiceTests.swift) |
 | Neural wake filter and measurements | [MantaKeyword.swift](app/Sources/SayRippleCore/MantaKeyword.swift) · [Benchmarks](scripts/wake/README.md) |
 | Planner and Live sessions | [brain](src/sayripple/brain) · [live](src/sayripple/live) |
 | Action checks and execution | [safety](src/sayripple/safety) · [executor](app/Sources/SayRippleClient/Executor.swift) |
-| Message formats | [Protocol](protocol/README.md) |
+| Message formats | [Protocol](protocol/README.md) · [Session schema](protocol/sayripple-protocol.v1.json) |
+| Windows and Linux clients | [Rust workspace](clients/README.md) |
 
 Run focused tests from the repository root. The Python command uses a virtual environment with the project's development dependencies.
 
 ```bash
-bash app/scripts/test.sh --filter 'LocalVoice|Manta|Onboarding|Flight|LiveProtocol'
+bash app/scripts/test.sh --filter 'BrainProof|ProtocolSpec|LocalVoice|Manta|Onboarding|Flight|LiveProtocol'
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/python -m pytest tests/test_live.py tests/test_guide.py tests/test_manta_conversation.py
+.venv/bin/python -m pytest tests/test_live.py tests/test_guide.py tests/test_manta_conversation.py tests/test_protocol_spec.py tests/test_owner_token.py
 ```
-
-## License
-
-See the [MIT license](LICENSE) and [third-party notices](NOTICE.md).
 
 ## License
 
