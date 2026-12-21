@@ -54,10 +54,10 @@ private struct MeterHost: View {
 final class VoiceHUD {
     let meter = SayRippleMeter()
     private var panel: NSPanel?
-    func sync(active: Bool, live: Bool, scope: String) {
+    func sync(active: Bool, live: Bool, scope: String, woke: Bool = false) {
         guard active else { panel?.orderOut(nil); meter.level = 0; return }
         meter.live = live
-        meter.scope = live ? scope : "Push to talk"
+        meter.scope = woke ? "Hey Manta" : (live ? scope : "Push to talk")
         guard let screen = NSScreen.main else { return }
         if panel == nil {
             let p = NSPanel(contentRect:NSRect(x:0,y:0,width:348,height:90),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)

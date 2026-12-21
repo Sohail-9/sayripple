@@ -139,6 +139,7 @@ final class AppState: ObservableObject {
 
     @Published var mode: InputMode {
         didSet {
+            if mode != oldValue { wake.stop() }
             defaults.set(mode.rawValue, forKey: "mode")
             if mode != oldValue, let active = session {
                 active.close()
@@ -154,6 +155,7 @@ final class AppState: ObservableObject {
     @Published var brainURL: String { didSet { defaults.set(brainURL, forKey: "brainURL") } }
     @Published var provider: String {
         didSet {
+            if provider != oldValue { wake.stop() }
             defaults.set(provider, forKey: "provider")
             if !pickingFirstModel { providerPickedForMe = false }  // the user chose: never picked again
         }
@@ -208,7 +210,7 @@ final class AppState: ObservableObject {
     @Published var cursorSpeed: Theme.Buddy.Speed {
         didSet { defaults.set(cursorSpeed.rawValue, forKey: "cursorSpeed"); Theme.Buddy.speed = cursorSpeed }
     }
-    @Published var onboarded: Bool { didSet { defaults.set(onboarded, forKey: "onboarded") } }
+    @Published var onboarded: Bool { didSet { if !onboarded { wake.stop() }; defaults.set(onboarded, forKey: "onboarded") } }
     /// `screen` (default): the whole display goes to the model. `app`: Private
     /// mode, only `privateApp`'s windows.
     @Published var captureMode: CaptureMode { didSet { defaults.set(captureMode.rawValue, forKey: "captureMode"); captureChanged(oldValue != captureMode); if live { reflectVoice() } } }
@@ -218,7 +220,7 @@ final class AppState: ObservableObject {
     /// the model to a company not in it asks again before any frame or audio
     /// goes there.
     @Published var consent: Disclosure.Consent {
-        didSet { defaults.set(consent.stored, forKey: "disclosureRecipients") }
+        didSet { if wakePhase.enabled && !disclosureAccepted { wake.stop() }; defaults.set(consent.stored, forKey: "disclosureRecipients") }
     }
     /// Live was asked for, but its company is not accepted yet: the
     /// disclosure names it, and accepting turns Live on.
@@ -296,6 +298,7 @@ final class AppState: ObservableObject {
     /// Shortcuts, microphone and memory (one JSON value in UserDefaults).
     @Published var companion: CompanionSettings {
         didSet {
+            if companion.microphoneUID != oldValue.microphoneUID { wake.stop() }
             companion.save(to: defaults)
             if companion.talk != oldValue.talk || companion.stop != oldValue.stop || companion.open != oldValue.open {
                 shortcutsChanged?()
@@ -334,9 +337,20 @@ final class AppState: ObservableObject {
     @Published var label: BuddyState = .idle
     @Published var tasks: [TaskRecord] = []
     @Published var draft = ""
+    let wake = MantaWake()
+    @Published var wakePhase: MantaWake.Phase = .off {
+        didSet { if oldValue != wakePhase { reflectVoice() } }
+    }
+    var canWake: Bool {
+        onboarded && !wantsLive && disclosureAccepted && !live && !listening && forcedMode == nil && !firstLook
+    }
+    func setWake(_ on: Bool) {
+        if on { wake.enable(self) } else { wake.stop(); wakePhase = .off }
+    }
     let voiceHUD = VoiceHUD()
     func reflectVoice() {
-        voiceHUD.sync(active: live || listening, live: live, scope: captureMode == .app ? (sharedApp ?? "One app") : "Full screen")
+        let woke = wakePhase == .listening && !live && !listening
+        voiceHUD.sync(active: live || listening || woke, live: live, scope: captureMode == .app ? (sharedApp ?? "One app") : "Full screen", woke: woke)
     }
     @Published var listening = false { didSet { reflectVoice() } }
     @Published var live = false { didSet { reflectVoice() } }
@@ -630,7 +644,7 @@ final class AppState: ObservableObject {
     var sharedApp: String? { privateApp.isEmpty ? nil : privateApp }
 
     var menuBarActivity: MenuBarActivity {
-        MenuBarActivity(label: status == .connected ? label : .idle, microphoneOpen: listening || live)
+        MenuBarActivity(label: status == .connected ? label : .idle, microphoneOpen: listening || live || wakePhase.enabled)
     }
 
     /// The streaming indicator line, while connected.
@@ -650,6 +664,7 @@ final class AppState: ObservableObject {
 
     /// A capture change takes effect on a fresh session.
     func captureChanged(_ changed: Bool) {
+        if changed { wake.stop() }
         guard changed, session != nil else { return }
         connect()
     }
@@ -1178,6 +1193,7 @@ final class AppState: ObservableObject {
     }
 
     func stop() {
+        wake.stop()
         pendingText.removeAll()  // a request still waiting for the brain is dropped too
         session?.userStop()
         cancelFirstLook("Stopped before it finished.")
@@ -1304,6 +1320,7 @@ final class AppState: ObservableObject {
     /// Live on: the mic streams continuously to the live model, which watches
     /// the screen and acts through the same safety gate and modes.
     func setLive(_ on: Bool) {
+        if on { wake.stop() }
         if on == live { return }
         if !on { wantsLive = false; endLive(notify: true); return }
         // Live streams the mic to its model: refused while the voice stays on
@@ -1348,6 +1365,7 @@ final class AppState: ObservableObject {
 
     /// Push to talk: hold ⌃Space. In Live mode the mic is already open.
     func startListening() {
+        wake.stop()
         session?.stopSpeaking()  // the talk shortcut silences Freefall at once
         guard !listening, !live else { return }
         guard disclosureAccepted else { needsDisclosure = true; showDisclosure(); return }

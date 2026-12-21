@@ -354,6 +354,15 @@ struct SettingsView: View {
 
     var voice: some View {
         Form {
+            Section(header: FormHeader("Hey Manta")) {
+                Toggle("Listen for “Hey Manta”", isOn: Binding(get: { state.wakePhase.enabled }, set: { state.setWake($0) }))
+                    .disabled(!state.wakePhase.enabled && !state.canWake)
+                Text(state.wakePhase.note).font(T.label).foregroundStyle(P.ink)
+                Text("While enabled, your microphone stays on. Apple speech recognition listens locally in US English. Say “Hey Manta, scroll down” and pause. The command text goes through your normal assistant, including any configured screen sharing.")
+                    .font(T.callout).foregroundStyle(P.ink2)
+                Text("Finish setup first. Live, push-to-talk, Stop, sleep or quitting turns this off. Nearby voices can trigger actions.")
+                    .font(T.callout).foregroundStyle(P.ink2)
+            }
             Section(header: FormHeader("Voice")) {
                 Picker("Microphone", selection: Binding(get: { state.companion.microphoneUID ?? "" },
                                                         set: { state.companion.microphoneUID = $0.isEmpty ? nil : $0 })) {
