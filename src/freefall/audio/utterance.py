@@ -106,6 +106,11 @@ _STOP_WORDS = {
     "ألغ",
     "الغ",
     # Hindi, Chinese, Japanese, Korean, Russian
+    "ruko",
+    "ruk jao",
+    "bas karo",
+    "band karo",
+    "बस करो",
     "रुको",
     "बंद करो",
     "रुक जाओ",
@@ -127,7 +132,7 @@ _STOP_WORDS = {
     "отмена",
 }
 _STOP_WORDS = {_norm(w) for w in _STOP_WORDS}
-_POLITE = r"hey|ok|okay|please|freefall|s'il te plait|por favor|bitte|من فضلك"
+_POLITE = r"hey|ok|okay|please|freefall|manta|मांटा|मैंटा|s'il te plait|por favor|bitte|من فضلك"
 _LEAD = re.compile(rf"^(?:(?:{_POLITE})\s+)+")
 _TRAIL = re.compile(rf"(?:\s+(?:{_POLITE}))+$")
 
